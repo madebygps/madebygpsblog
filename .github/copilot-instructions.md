@@ -1,10 +1,10 @@
 # Copilot instructions for madebygpsblog
 
-A personal blog built with Astro (static output) and hosted on Azure Static Web Apps.
+A personal blog built with Astro (static output) and hosted on GitHub Pages.
 
 ## Tech stack
 - Astro 6, TypeScript, plain CSS. No UI framework, no CSS framework.
-- Content is Markdown files. Hosting is Azure Static Web Apps (Bicep in `infra/`).
+- Content is Markdown files. GitHub Actions builds and deploys the site to GitHub Pages.
 
 ## Project structure
 - `src/pages/` - routes. File names map to URLs. `[brackets]` are dynamic routes.
@@ -13,7 +13,7 @@ A personal blog built with Astro (static output) and hosted on Azure Static Web 
 - `src/content/blog/` - blog posts as Markdown.
 - `src/content.config.ts` - the schema every blog post must follow.
 - `src/lib/` - helper functions (e.g. tag slug).
-- `infra/` - Azure Bicep. `public/` - static assets copied as-is.
+- `public/` - static assets copied as-is.
 
 ## Commands
 - `npm run dev` - local dev server.
