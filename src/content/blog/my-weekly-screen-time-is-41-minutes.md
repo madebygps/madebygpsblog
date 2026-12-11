@@ -1,5 +1,5 @@
 ---
-title: "My weekly screen time average is 41 minutes"
+title: "41 Minutes of Screen Time"
 description: "because my phone is purely a communication tool."
 pubDate: 2025-12-14
 tags: ["personal"]

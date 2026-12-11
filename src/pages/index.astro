@@ -1,14 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeContent from '../components/HomeContent.astro';
-import { homePath } from '../i18n/utils';
 ---
 
 <BaseLayout
   title="madebygps"
   description="Developer Experience Engineer at GitHub focused on improving developer tools and experiences."
-  lang="en"
-  altLangUrl={homePath('es')}
 >
-  <HomeContent lang="en" />
+  <HomeContent />
 </BaseLayout>

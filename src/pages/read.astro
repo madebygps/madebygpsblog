@@ -1,16 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BooksContent from '../components/BooksContent.astro';
-import { readPath, useTranslations } from '../i18n/utils';
-
-const t = useTranslations('en');
 ---
 
 <BaseLayout
-  title={`${t('nav.books')} | madebygps`}
-  description={t('books.description')}
-  lang="en"
-  altLangUrl={readPath('es')}
+  title="Books | madebygps"
+  description="Books that helped me learn, grow, and become a better person."
 >
-  <BooksContent lang="en" />
+  <BooksContent />
 </BaseLayout>

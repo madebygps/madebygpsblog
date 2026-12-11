@@ -5,6 +5,7 @@ pubDate: 2021-02-18
 updatedDate: 2021-06-28
 tags: ["linux"]
 featureImage: "https://madebygps.azurewebsites.net/content/images/2021/02/Screenshot-from-2021-02-18-11-07-04-1.png"
+unlisted: true
 ---
 
 <p>In Debian-based Linux distributions, the default software manager is the Advanced Packaging Tool, <code>apt</code>.</p><p>Let's take a look at </p><pre><code class="language-bash">apt-cache search

@@ -1,29 +1,39 @@
 ---
 import { tagSlug } from '../lib/tags';
-import { formatDate, tagPath, useTranslations, type Lang } from '../i18n/utils';
-import type { BlogPost } from '../i18n/posts';
+import { formatIsoDate, type BlogPost } from '../lib/posts';
 
 type Props = {
-  lang: Lang;
   post: BlogPost;
 };
 
-const { lang, post } = Astro.props;
-const t = useTranslations(lang);
+const { post } = Astro.props;
 ---
 
 <article class="post-article">
   <header class="page-head">
-    <p class="post-meta">{formatDate(post.data.pubDate, lang)}</p>
-    {
-      post.data.canonicalUrl && (
-        <p class="post-meta">
-          {t('post.originallyPublished')} <a href={post.data.canonicalUrl}>Substack</a>
-        </p>
-      )
-    }
     <h1>{post.data.title}</h1>
-    <p class="lede">{post.data.description}</p>
+    <p class="post-meta">
+      <time datetime={formatIsoDate(post.data.pubDate)}>{formatIsoDate(post.data.pubDate)}</time>
+      {
+        post.data.updatedDate && (
+          <>
+            {' · '}
+            Updated{' '}
+            <time datetime={formatIsoDate(post.data.updatedDate)}>
+              {formatIsoDate(post.data.updatedDate)}
+            </time>
+          </>
+        )
+      }
+      {
+        post.data.canonicalUrl && (
+          <>
+            {' · '}
+            Originally published on <a href={post.data.canonicalUrl}>Substack</a>
+          </>
+        )
+      }
+    </p>
   </header>
   {
     post.data.featureImage && (
@@ -33,9 +43,9 @@ const t = useTranslations(lang);
   <slot />
   {
     post.data.tags.length > 0 && (
-      <div class="tags" aria-label={t('tag.tags')}>
+      <div class="tags" aria-label="Tags">
         {post.data.tags.map((tag) => (
-          <a class="tag" href={tagPath(lang, tagSlug(tag))}>
+          <a class="tag" href={`/blog/tags/${tagSlug(tag)}/`}>
             {tag}
           </a>
         ))}

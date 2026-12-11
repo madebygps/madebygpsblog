@@ -5,6 +5,7 @@ pubDate: 2021-03-06
 updatedDate: 2021-06-28
 tags: ["linux"]
 featureImage: "https://madebygps.azurewebsites.net/content/images/2021/03/Screenshot-from-2021-03-06-16-35-11-cropped.jpg"
+unlisted: true
 ---
 
 <p>Let's take a look at a few commands</p><pre><code class="language-bash">gzip

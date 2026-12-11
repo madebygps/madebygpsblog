@@ -1,29 +1,26 @@
 ---
 import { tagSlug } from '../lib/tags';
-import { blogPath, tagPath, useTranslations, type Lang } from '../i18n/utils';
 
 type Props = {
-  lang: Lang;
   tags: [string, number][];
 };
 
-const { lang, tags } = Astro.props;
-const t = useTranslations(lang);
+const { tags } = Astro.props;
 ---
 
 {
   tags.length > 0 && (
-    <nav class="topic-filter" aria-label={t('blog.browseByTopic')}>
-      <select aria-label={t('blog.browseByTopic')} data-topic-filter>
-        <option value={blogPath(lang)}>{t('blog.allTopics')}</option>
+    <nav class="topic-filter" aria-label="Browse by topic">
+      <select aria-label="Browse by topic" data-topic-filter>
+        <option value="/blog/">All topics</option>
         {tags.map(([tag]) => (
-          <option value={tagPath(lang, tagSlug(tag))}>{tag}</option>
+          <option value={`/blog/tags/${tagSlug(tag)}/`}>{tag}</option>
         ))}
       </select>
       <noscript>
         <div class="tag-cloud">
           {tags.map(([tag]) => (
-            <a class="tag" href={tagPath(lang, tagSlug(tag))}>{tag}</a>
+            <a class="tag" href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a>
           ))}
         </div>
       </noscript>

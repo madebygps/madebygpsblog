@@ -1,14 +1,11 @@
 ---
-import { postPath, useTranslations, type Lang } from '../i18n/utils';
-import { postSlug, type BlogPost } from '../i18n/posts';
+import { formatIsoDate, type BlogPost } from '../lib/posts';
 
 type Props = {
-  lang: Lang;
   posts: BlogPost[];
 };
 
-const { lang, posts } = Astro.props;
-const t = useTranslations(lang);
+const { posts } = Astro.props;
 
 const postsByYear = posts.reduce((groups, post) => {
   const year = post.data.pubDate.getUTCFullYear().toString();
@@ -21,15 +18,18 @@ const postsByYear = posts.reduce((groups, post) => {
 
 {
   posts.length > 0 ? (
-    <div class="post-list" aria-label={t('blog.allPosts')}>
+    <div class="journal-index" aria-label="All posts">
       {[...postsByYear.entries()].map(([year, yearPosts]) => (
-        <section class="post-group" aria-labelledby={`year-${year}`}>
-          <h2 id={`year-${year}`} class="year-label">{year}</h2>
-          <ul class="post-files">
+        <section class="journal-group" aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`} class="journal-year">{year}</h2>
+          <ul class="journal-entries">
             {yearPosts.map((post) => (
-              <li class="post-file">
-                <a class="post-file-link" href={postPath(post.data.lang, postSlug(post))}>
-                  <span class="post-title">{post.data.title}</span>
+              <li class="journal-row">
+                <a class="journal-link" href={`/blog/${post.id}/`}>
+                  <span class="journal-title">{post.data.title}</span>
+                  <time class="journal-date" datetime={formatIsoDate(post.data.pubDate)}>
+                    {formatIsoDate(post.data.pubDate)}
+                  </time>
                 </a>
               </li>
             ))}
@@ -38,6 +38,6 @@ const postsByYear = posts.reduce((groups, post) => {
       ))}
     </div>
   ) : (
-    <p class="empty-state">{t('blog.noPosts')}</p>
+    <p class="empty-state">No posts yet.</p>
   )
 }

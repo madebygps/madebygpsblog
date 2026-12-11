@@ -5,6 +5,7 @@ pubDate: 2021-02-15
 updatedDate: 2021-06-28
 tags: ["azure", "linux"]
 featureImage: "https://madebygps.azurewebsites.net/content/images/2021/02/Screenshot-2021-02-14-225523.jpg"
+unlisted: true
 ---
 
 <p><a href="https://azuremarketplace.microsoft.com/en-us/marketplace/apps/kali-linux.kali-linux?tab=Overview">This image is old!</a> You'll have to </p><pre><code class="language-bash">wget -q -O - https://archive.kali.org/archive-key.asc | apt-key add</code></pre><p>before you can properly </p><pre><code class="language-Bash">sudo apt update

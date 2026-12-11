@@ -5,6 +5,7 @@ pubDate: 2021-02-15
 updatedDate: 2021-06-28
 tags: ["linux"]
 featureImage: "https://madebygps.azurewebsites.net/content/images/2021/02/Screenshot-2021-02-15-143343.jpg"
+unlisted: true
 ---
 
 <p>Let's take a look at these commands:</p><pre><code class="language-shell">locate

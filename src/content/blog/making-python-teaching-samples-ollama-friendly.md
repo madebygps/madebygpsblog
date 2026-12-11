@@ -1,5 +1,5 @@
 ---
-title: "Making Python Teaching Samples Ollama-Friendly"
+title: "Teaching AI Locally with Ollama"
 description: "A practical guide to adding Ollama support to Python teaching samples with clean environment config, provider switching, devcontainers, compatibility testing, and local embeddings."
 pubDate: 2026-05-19
 tags: ["python", "ai"]
