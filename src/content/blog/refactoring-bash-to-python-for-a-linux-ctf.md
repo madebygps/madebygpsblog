@@ -1,5 +1,5 @@
 ---
-title: "Refactoring Bash to Python for a Linux CTF"
+title: "Outgrowing Bash"
 description: "How an Effective Python chapter turned into a real refactor of the Learn to Cloud Linux CTF setup."
 pubDate: 2026-05-27
 tags: ["python", "learntocloud"]

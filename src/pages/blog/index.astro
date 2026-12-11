@@ -2,12 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
 import TagCloud from '../../components/TagCloud.astro';
-import { getDisplayPosts } from '../../i18n/posts';
-import { useTranslations, blogPath } from '../../i18n/utils';
+import { getListedPosts } from '../../lib/posts';
 
-const lang = 'en' as const;
-const t = useTranslations(lang);
-const posts = await getDisplayPosts(lang);
+const posts = await getListedPosts();
 
 const tagCounts = posts.reduce((counts, post) => {
   post.data.tags.forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1));
@@ -19,13 +16,13 @@ const tags = [...tagCounts.entries()].sort(([firstTag], [secondTag]) =>
 );
 ---
 
-<BaseLayout title={t('blog.title')} lang={lang} altLangUrl={blogPath('es')}>
+<BaseLayout title="Writing">
   <section class="page-head archive-head">
-    <h1>{t('blog.title')}</h1>
-    <TagCloud lang={lang} tags={tags} />
+    <h1>Writing</h1>
+    <TagCloud tags={tags} />
   </section>
   <section aria-labelledby="all-posts-heading">
-    <h2 id="all-posts-heading" class="visually-hidden">{t('blog.allPosts')}</h2>
-    <PostList lang={lang} posts={posts} />
+    <h2 id="all-posts-heading" class="visually-hidden">All posts</h2>
+    <PostList posts={posts} />
   </section>
 </BaseLayout>

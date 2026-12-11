@@ -1,12 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostList from '../../../components/PostList.astro';
-import { getDisplayPosts, type BlogPost } from '../../../i18n/posts';
+import { getListedPosts, type BlogPost } from '../../../lib/posts';
 import { tagSlug } from '../../../lib/tags';
-import { useTranslations, blogPath } from '../../../i18n/utils';
 
 export async function getStaticPaths() {
-  const posts = await getDisplayPosts('en');
+  const posts = await getListedPosts();
   const tagMap = new Map<string, { tag: string; posts: BlogPost[] }>();
 
   posts.forEach((post) => {
@@ -25,20 +24,13 @@ export async function getStaticPaths() {
 }
 
 const { tag, posts } = Astro.props;
-const lang = 'en' as const;
-const t = useTranslations(lang);
 ---
 
-<BaseLayout
-  title={`${tag} posts`}
-  description={`Posts tagged ${tag}.`}
-  lang={lang}
-  altLangUrl={blogPath('es')}
->
+<BaseLayout title={`${tag} posts`} description={`Posts tagged ${tag}.`}>
   <section class="page-head">
-    <p class="post-meta"><a href={blogPath(lang)}>{t('blog.allPosts')}</a></p>
+    <p class="post-meta"><a href="/">All posts</a></p>
     <h1>{tag}</h1>
     <p class="lede">{posts.length} {posts.length === 1 ? 'post' : 'posts'} tagged {tag}.</p>
   </section>
-  <PostList lang={lang} posts={posts} />
+  <PostList posts={posts} />
 </BaseLayout>

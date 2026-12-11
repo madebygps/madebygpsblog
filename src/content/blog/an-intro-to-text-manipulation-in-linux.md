@@ -5,6 +5,7 @@ pubDate: 2021-02-16
 updatedDate: 2021-06-28
 tags: ["linux"]
 featureImage: "https://madebygps.azurewebsites.net/content/images/2021/02/Screenshot-2021-02-16-063954.jpg"
+unlisted: true
 ---
 
 <p>In Linux, almost everything is a text file, manipulating text is crucial. Let's take look at a few commands that will help us do so:</p><pre><code class="language-bash">cat

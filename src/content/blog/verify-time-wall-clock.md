@@ -1,5 +1,5 @@
 ---
-title: "verify time and the wall clock"
+title: "Time on the Wall"
 description: "What the CTF timer actually measures, a small but important fix I shipped, and why I decided not to change the underlying model."
 pubDate: 2026-05-26
 tags: ["linux", "learntocloud"]

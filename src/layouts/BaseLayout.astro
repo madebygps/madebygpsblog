@@ -1,64 +1,43 @@
 ---
-import { useTranslations, type Lang, homePath, blogPath, aboutPath, readPath } from '../i18n/utils';
-import { defaultLang } from '../i18n/ui';
-
 type Props = {
   title: string;
   description?: string;
-  lang?: Lang;
-  altLangUrl?: string;
   wide?: boolean;
 };
 
-const { title, lang = defaultLang, wide = false } = Astro.props;
-const t = useTranslations(lang);
-const description = Astro.props.description ?? t('site.description');
-const otherLang: Lang = lang === 'en' ? 'es' : 'en';
-const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
+const {
+  title,
+  description = 'Developer experience at GitHub. Building, writing, reading, and sharing.',
+  wide = false
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    {
-      Astro.site && (
-        <>
-          <link
-            rel="alternate"
-            hreflang={lang}
-            href={new URL(Astro.url.pathname, Astro.site).href}
-          />
-          <link
-            rel="alternate"
-            hreflang={otherLang}
-            href={new URL(altLangUrl, Astro.site).href}
-          />
-        </>
-      )
-    }
     <style is:global>
       :root {
         color-scheme: light;
-        --background: #fdfcfb;
-        --surface: #f1f1eb;
-        --surface-muted: #e7e9e1;
-        --text: #2d2e29;
-        --muted: #72756c;
-        --accent: #536747;
-        --accent-strong: #37482e;
-        --border: #e7e8e2;
-        --measure: 35rem;
-        --shell: 52rem;
-        --reading: 35rem;
-        --top-space: clamp(55px, 13vh, 135px);
+        --background: #faf8f3;
+        --surface: #f2efe7;
+        --surface-muted: #e8e4da;
+        --text: #161614;
+        --muted: #6e6c65;
+        --accent: #161614;
+        --border: #e6e2d8;
+        --measure: 36rem;
+        --shell: 48rem;
+        --reading: 36rem;
+        --top-space: clamp(2.25rem, 6vh, 4rem);
+        --left-gutter: clamp(1.25rem, 6vw, 4.5rem);
         --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        --serif: Georgia, "Times New Roman", serif;
+        --serif: Georgia, "Times New Roman", Times, serif;
         --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-        font-family: var(--sans);
+        font-family: var(--serif);
       }
 
       * {
@@ -74,8 +53,8 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
         color: var(--text);
         display: flex;
         flex-direction: column;
-        font-size: 0.875rem;
-        line-height: 1.8;
+        font-size: 1rem;
+        line-height: 1.65;
         margin: 0;
         min-height: 100svh;
         padding: var(--top-space) 0 4rem;
@@ -83,13 +62,15 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
 
       a {
         color: inherit;
-        text-decoration: none;
-        text-decoration-thickness: 0.06em;
-        text-underline-offset: 0.18em;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
       }
 
-      a:hover {
-        text-decoration: underline;
+      a:hover,
+      a:focus-visible {
+        text-decoration-color: var(--text);
       }
 
       :focus-visible {
@@ -107,141 +88,97 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
       }
 
       body > header,
-      body > main,
-      body > footer {
-        margin-inline: auto;
-        width: min(100% - 3rem, var(--measure));
+      body > main {
+        margin-left: var(--left-gutter);
+        margin-right: 1.25rem;
+        max-width: var(--measure);
+        width: calc(100% - var(--left-gutter) - 1.25rem);
       }
 
       body > main {
-        margin-top: 2rem;
+        margin-top: 1.75rem;
       }
 
       body > main.wide {
-        width: min(100% - 2.5rem, var(--shell));
-      }
-
-      body > footer {
-        align-items: baseline;
-        color: var(--muted);
-        display: flex;
-        flex-wrap: wrap;
-        font-size: 0.6875rem;
-        gap: 1rem;
-        justify-content: space-between;
-        margin-top: 0;
-        padding-top: 3.375rem;
+        max-width: var(--shell);
       }
 
       .site-nav {
-        align-items: center;
+        align-items: baseline;
         display: flex;
         gap: 1.5rem;
         justify-content: space-between;
-        min-height: 2.75rem;
       }
 
       .site-brand {
-        align-items: center;
         color: var(--text);
-        display: flex;
-        flex-shrink: 0;
-        font-size: 1.4375rem;
-        font-weight: 600;
-        gap: 0.875rem;
-        letter-spacing: -0.04375rem;
-        line-height: 1.3;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        text-decoration: none;
       }
 
       .site-brand:hover {
         text-decoration: none;
       }
 
-      .site-avatar {
-        background: var(--surface-muted);
-        border-radius: 50%;
-        height: 2.75rem;
-        object-fit: cover;
-        width: 2.75rem;
-      }
-
-      .nav-links,
-      .lang-switch {
+      .nav-links {
         align-items: baseline;
         display: flex;
-      }
-
-      .nav-links {
-        gap: 1.3125rem;
-      }
-
-      .lang-switch {
-        gap: 0.75rem;
+        gap: 1.25rem;
       }
 
       .nav-links > a {
         color: var(--muted);
-        font-size: 0.75rem;
-      }
-
-      .lang-switch span[aria-current] {
-        color: var(--text);
+        font-size: 0.875rem;
+        text-decoration: none;
       }
 
       .nav-links a[aria-current="page"] {
         color: var(--text);
         text-decoration: underline;
-        text-decoration-color: var(--muted);
+        text-decoration-color: var(--text);
       }
 
       .site-nav a:hover,
       .site-nav a:focus-visible {
-        color: var(--accent);
+        color: var(--text);
       }
 
       h1,
       h2,
       h3 {
-        line-height: 1.2;
+        font-weight: 700;
+        line-height: 1.3;
       }
 
       h1 {
-        font-size: 1.4375rem;
-        font-weight: 600;
-        letter-spacing: -0.04375rem;
+        font-size: 1.2rem;
         margin: 0;
       }
 
       h2 {
-        font-size: 1.3rem;
-        font-weight: 700;
-        margin: 2.5rem 0 0.75rem;
+        font-size: 1.05rem;
+        margin: 2rem 0 0.75rem;
       }
 
       h3 {
-        font-size: 1.1rem;
-        font-weight: 700;
-        margin: 2rem 0 0.5rem;
+        font-size: 1rem;
+        margin: 1.75rem 0 0.5rem;
       }
 
       p {
-        margin: 0 0 1.25rem;
-      }
-
-      .eyebrow {
-        color: var(--muted);
-        font-size: 0.8rem;
-        margin: 0 0 0.75rem;
+        margin: 0 0 1.15rem;
       }
 
       .lede {
         color: var(--muted);
-        font-size: 1.1rem;
-        margin: 1rem 0 0;
+        font-size: 0.95rem;
+        margin: 0.5rem 0 0;
       }
 
       .page-head {
-        margin: 0 0 2.125rem;
+        margin: 0 0 1.75rem;
         text-align: left;
       }
 
@@ -254,17 +191,8 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
 
       .page-body {
         color: var(--text);
-        font-size: 0.875rem;
-        line-height: 2;
-      }
-
-      .page-body a {
-        text-decoration: underline;
-        text-decoration-color: var(--muted);
-      }
-
-      .page-head .lede {
-        max-width: 38rem;
+        font-size: 1rem;
+        line-height: 1.65;
       }
 
       .page-body p:last-child,
@@ -272,12 +200,99 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
         margin-bottom: 0;
       }
 
-      .page-section {
-        margin-top: 2.5rem;
+      .home-profile {
+        margin-bottom: 2rem;
       }
 
-      .page-section h2 {
-        margin-top: 0;
+      .profile-bio {
+        color: var(--text);
+        font-size: 1rem;
+        margin: 0 0 0.5rem;
+      }
+
+      .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+      }
+
+      .social-links a {
+        color: var(--muted);
+        font-size: 0.875rem;
+        text-decoration: none;
+      }
+
+      .social-links a:hover,
+      .social-links a:focus-visible {
+        color: var(--text);
+        text-decoration: underline;
+      }
+
+      /* Ruled journal index */
+      .journal-index {
+        border-top: 1px solid var(--border);
+      }
+
+      .journal-year {
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin: 0;
+        padding: 0.55rem 0 0.45rem;
+        text-transform: uppercase;
+      }
+
+      .journal-group + .journal-group .journal-year {
+        padding-top: 1.35rem;
+      }
+
+      .journal-entries {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .journal-row {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .journal-link {
+        align-items: baseline;
+        color: var(--text);
+        display: flex;
+        gap: 1.25rem;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        text-decoration: none;
+      }
+
+      .journal-title {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .journal-date {
+        color: var(--muted);
+        flex-shrink: 0;
+        font-family: var(--mono);
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .journal-link:hover .journal-title,
+      .journal-link:focus-visible .journal-title {
+        text-decoration: underline;
+        text-decoration-color: var(--text);
+        text-underline-offset: 0.2em;
+      }
+
+      .journal-link:hover .journal-date,
+      .journal-link:focus-visible .journal-date {
+        color: var(--text);
       }
 
       .tag-cloud {
@@ -290,23 +305,24 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
 
       .topic-filter select {
         background: var(--background);
-        border: 0;
+        border: 1px solid var(--border);
         color: var(--muted);
         cursor: pointer;
-        font: 0.6875rem var(--sans);
-        max-width: 9rem;
-        padding: 0.3125rem 0 0.3125rem 0.4375rem;
+        font: 0.8125rem var(--serif);
+        max-width: 10rem;
+        padding: 0.25rem 0.5rem;
       }
 
       .tags {
         display: flex;
         flex-wrap: wrap;
         gap: 0.35rem 1rem;
-        margin: 0.85rem 0 0;
+        margin: 2rem 0 0;
       }
 
       .tag {
         color: var(--muted);
+        font-family: var(--mono);
         font-size: 0.8rem;
         text-decoration: none;
       }
@@ -317,61 +333,8 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
 
       .tag:hover,
       .tag:focus-visible {
-        color: var(--accent);
-      }
-
-      .tag span {
-        margin-left: 0.3rem;
-      }
-
-      .post-group {
-        column-gap: 1.4375rem;
-        display: grid;
-        grid-template-columns: 4.125rem minmax(0, 1fr);
-      }
-
-      .post-group + .post-group {
-        margin-top: 1.6875rem;
-      }
-
-      .year-label {
-        color: var(--muted);
-        font-size: 0.75rem;
-        font-weight: 400;
-        line-height: 1.8;
-        margin: 0;
-        padding-top: 0.5rem;
-        text-align: left;
-      }
-
-      .post-files {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-
-      .post-file {
-        padding: 0.5rem 0;
-      }
-
-      .post-file-link {
         color: var(--text);
-        display: block;
-        text-decoration: none;
-      }
-
-      .post-title {
-        display: block;
-        font-size: 0.875rem;
-        font-weight: 400;
-        line-height: 1.8;
-      }
-
-      .post-file-link:hover .post-title,
-      .post-file-link:focus-visible .post-title {
-        color: var(--accent);
         text-decoration: underline;
-        text-underline-offset: 0.18em;
       }
 
       .empty-state {
@@ -381,9 +344,10 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
 
       .post-meta {
         color: var(--muted);
-        font-family: var(--sans);
-        font-size: 0.8rem;
-        margin: 0 0 0.75rem;
+        font-family: var(--mono);
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+        margin: 0.4rem 0 0;
       }
 
       .post-meta a {
@@ -392,105 +356,39 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
 
       .post-article {
         font-family: var(--serif);
-        font-size: 1.125rem;
-        line-height: 1.8;
-        margin-inline: auto;
+        font-size: 1rem;
+        line-height: 1.65;
         max-width: var(--reading);
       }
 
-      .post-article h1,
-      .post-article h2,
-      .post-article h3,
-      .post-article .lede {
-        font-family: var(--sans);
-      }
-
-      .post-article .lede {
-        margin-top: 1rem;
-      }
-
       .post-article h1 {
-        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-size: 1.25rem;
         line-height: 1.3;
       }
 
       .post-article a {
-        color: var(--accent);
+        color: var(--text);
         text-decoration: underline;
+        text-decoration-color: var(--muted);
+      }
+
+      .post-article a:hover {
+        text-decoration-color: var(--text);
       }
 
       .post-article .tag {
+        color: var(--muted);
         text-decoration: none;
-      }
-
-      .profile-bio {
-        color: var(--muted);
-        font-size: 0.8125rem;
-        margin: 0;
-      }
-
-      .social-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-        margin-top: 0.75rem;
-      }
-
-      .social-links a {
-        align-items: center;
-        color: var(--muted);
-        display: flex;
-        height: 1.75rem;
-        justify-content: center;
-        width: 1.5rem;
-      }
-
-      .social-links a:hover,
-      .social-links a:focus-visible {
-        color: var(--text);
-      }
-
-      .social-links svg {
-        height: 1.0625rem;
-        width: 1.0625rem;
-      }
-
-      .profile-updates {
-        border-top: 1px solid var(--border);
-        margin-top: 2.3125rem;
-        padding-top: 1.25rem;
-      }
-
-      .profile-updates dl {
-        margin: 0;
-      }
-
-      .profile-row {
-        align-items: baseline;
-        column-gap: 1.4375rem;
-        display: grid;
-        grid-template-columns: 4.125rem minmax(0, 1fr);
-        padding: 0.8125rem 0;
-      }
-
-      .profile-row dt {
-        color: var(--muted);
-        font-size: 0.75rem;
-      }
-
-      .profile-row dd {
-        font-size: 0.875rem;
-        margin: 0;
       }
 
       article pre {
         background: var(--surface);
         border: 1px solid var(--border);
-        font-size: 0.85rem;
-        line-height: 1.6;
-        margin: 1.75rem 0;
+        font-size: 0.84rem;
+        line-height: 1.55;
+        margin: 1.5rem 0;
         overflow-x: auto;
-        padding: 1rem 1.1rem;
+        padding: 0.9rem 1rem;
       }
 
       /* Shiki sets the theme background inline; seat it on the page surface instead. */
@@ -500,38 +398,38 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
 
       article code {
         font-family: var(--mono);
-        font-size: 0.9em;
+        font-size: 0.88em;
       }
 
       article blockquote {
-        border-left: 1px solid var(--border);
+        border-left: 2px solid var(--border);
         color: var(--muted);
         font-style: italic;
-        margin: 1.75rem 0;
-        padding-left: 1.25rem;
+        margin: 1.5rem 0;
+        padding-left: 1rem;
       }
 
       article ul,
       article ol {
-        margin: 0 0 1.25rem;
+        margin: 0 0 1.15rem;
         padding-left: 1.25rem;
       }
 
       article li {
-        margin-bottom: 0.4rem;
+        margin-bottom: 0.35rem;
       }
 
       article hr {
         border: 0;
         border-top: 1px solid var(--border);
-        margin: 2.5rem 0;
+        margin: 2rem 0;
       }
 
       article table {
         border-collapse: collapse;
         display: block;
-        font-size: 0.92rem;
-        margin: 2rem 0;
+        font-size: 0.9rem;
+        margin: 1.75rem 0;
         overflow-x: auto;
         width: 100%;
       }
@@ -544,19 +442,19 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
       article th,
       article td {
         border-bottom: 1px solid var(--border);
-        padding: 0.5rem 1rem 0.5rem 0;
+        padding: 0.45rem 0.9rem 0.45rem 0;
         text-align: left;
       }
 
       article figure {
-        margin: 2rem 0;
+        margin: 1.75rem 0;
       }
 
       article figcaption {
         color: var(--muted);
         font-family: var(--mono);
-        font-size: 0.72rem;
-        margin-top: 0.6rem;
+        font-size: 0.75rem;
+        margin-top: 0.5rem;
         text-align: center;
       }
 
@@ -579,26 +477,34 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
 
       .feature-image {
         display: block;
-        margin: 0 0 2.5rem;
-        max-height: 22rem;
+        margin: 0 0 2rem;
+        max-height: 20rem;
         object-fit: cover;
         width: 100%;
       }
 
-      article .tags {
-        font-family: var(--sans);
-        margin-top: 2rem;
+      .book-group {
+        border-top: 1px solid var(--border);
       }
 
       .book-group + .book-group {
-        margin-top: 2rem;
+        border-top: 0;
       }
 
       .book-group h2 {
-        color: var(--muted);
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--mono);
         font-size: 0.75rem;
-        font-weight: 400;
-        margin: 0 0 0.5rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        margin: 0;
+        padding: 0.55rem 0 0.45rem;
+        text-transform: uppercase;
+      }
+
+      .book-group + .book-group h2 {
+        padding-top: 1.35rem;
       }
 
       .book-list {
@@ -608,47 +514,48 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
       }
 
       .book-list li {
-        padding: 0.375rem 0;
+        align-items: baseline;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        padding: 0.45rem 0;
+      }
+
+      .book-list a {
+        text-decoration: none;
+      }
+
+      .book-list a:hover,
+      .book-list a:focus-visible {
+        text-decoration: underline;
       }
 
       .book-author {
         color: var(--muted);
-        font-size: 0.75rem;
+        flex-shrink: 0;
+        font-size: 0.8125rem;
+        text-align: right;
       }
 
-      @media (max-width: 480px) {
+      @media (max-width: 520px) {
         :root {
-          --top-space: 55px;
+          --left-gutter: 1.25rem;
+          --top-space: 1.75rem;
         }
 
-        .site-nav {
+        .journal-link {
           gap: 0.75rem;
         }
 
-        body > header,
-        body > main,
-        body > footer {
-          width: calc(100% - 2.75rem);
+        .book-list li {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.1rem;
         }
 
-        .nav-links {
-          gap: 1rem;
-        }
-
-        .post-group,
-        .profile-row {
-          column-gap: 1.0625rem;
-          grid-template-columns: 3.5rem minmax(0, 1fr);
-        }
-
-        .post-title,
-        .profile-row dd,
-        .page-body {
-          font-size: 0.8125rem;
-        }
-
-        .profile-bio {
-          font-size: 0.75rem;
+        .book-author {
+          text-align: left;
         }
       }
     </style>
@@ -677,27 +584,14 @@ const altLangUrl = Astro.props.altLangUrl ?? homePath(otherLang);
   </head>
   <body>
     <header>
-      <nav class="site-nav" aria-label={t('nav.main')}>
-        <a class="site-brand" href={homePath(lang)} aria-label={`GPS · ${t('nav.home')}`}>
-          <img class="site-avatar" src="/images/gps.jpg" alt="" width="44" height="44" />
-          <span>GPS</span>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="GPS · Home">
+          GPS
         </a>
-        <div class="nav-links">
-          <a href={blogPath(lang)} aria-current={Astro.url.pathname.startsWith(blogPath(lang)) ? 'page' : undefined}>{t('nav.blog')}</a>
-          <a href={readPath(lang)} aria-current={Astro.url.pathname.replace(/\/$/, '') === readPath(lang).replace(/\/$/, '') ? 'page' : undefined}>{t('nav.books')}</a>
-          <a href={aboutPath(lang)} aria-current={Astro.url.pathname.replace(/\/$/, '') === aboutPath(lang).replace(/\/$/, '') ? 'page' : undefined}>{t('nav.about')}</a>
-        </div>
       </nav>
     </header>
     <main class:list={{ wide }}>
       <slot />
     </main>
-    <footer>
-      <a href="https://github.com/madebygps/madebygpsblog" target="_blank" rel="noopener noreferrer">{t('footer.builtWith')}</a>
-      <div class="lang-switch" aria-label={t('lang.label')}>
-        {lang === 'en' ? <span aria-current="true">EN</span> : <a href={altLangUrl}>EN</a>}
-        {lang === 'es' ? <span aria-current="true">ES</span> : <a href={altLangUrl}>ES</a>}
-      </div>
-    </footer>
   </body>
 </html>
