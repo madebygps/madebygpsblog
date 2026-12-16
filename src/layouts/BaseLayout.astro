@@ -111,6 +111,7 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
         margin-top: 1.75rem;
       }
 
+      body > header.wide,
       body > main.wide {
         max-width: var(--shell);
       }
@@ -240,77 +241,61 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
         text-decoration: underline;
       }
 
-      /* Home "Now" section */
+      /* Home "Now" dashboard */
       .now {
+        display: grid;
+        gap: 2.5rem;
         margin-bottom: 2.5rem;
       }
 
-      .now-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
+      .now-panel {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
       }
 
-      .now-list li {
-        border-bottom: 1px solid var(--border);
+      .now-grid {
+        display: grid;
+        gap: 2.5rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .now-item {
+      .now-link {
         align-items: flex-start;
         color: var(--text);
         display: flex;
         gap: 1rem;
-        padding: 0.85rem 0;
         text-decoration: none;
       }
 
-      .now-list li:first-child .now-item {
-        padding-top: 0;
+      .now-video {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       }
 
-      .now-image {
+      .now-thumb {
+        aspect-ratio: 16 / 9;
+        background: var(--surface);
+        display: block;
+        height: auto;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .now-cover {
         background: var(--surface);
         display: block;
         flex-shrink: 0;
         height: auto;
-      }
-
-      .now-video {
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        width: 8rem;
-      }
-
-      .now-book {
-        width: 3rem;
-      }
-
-      .now-tile {
-        align-items: center;
-        color: var(--muted);
-        display: flex;
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        justify-content: center;
-        letter-spacing: 0.04em;
-        overflow: hidden;
-        padding: 0.5rem;
-        text-align: center;
-        text-transform: uppercase;
+        width: 4rem;
       }
 
       .now-details {
         display: grid;
-        gap: 0.15rem;
+        flex: 1;
+        gap: 0.2rem;
         min-width: 0;
-      }
-
-      .now-kind {
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.6875rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
       }
 
       .now-title {
@@ -318,13 +303,47 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
         line-height: 1.3;
       }
 
+      .now-title-large {
+        font-size: 1.375rem;
+        line-height: 1.25;
+      }
+
       .now-meta {
         color: var(--muted);
         font-size: 0.875rem;
+        margin: 0;
       }
 
-      .now-item:hover .now-title,
-      .now-item:focus-visible .now-title {
+      .now .progress {
+        display: block;
+        margin: 0.5rem 0 0.15rem;
+        max-width: none;
+      }
+
+      .now-also {
+        margin-top: 0.75rem;
+      }
+
+      .now-more {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        margin-top: auto;
+        padding-top: 1rem;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .now-more::after {
+        content: " →";
+      }
+
+      .now-link:hover .now-title,
+      .now-link:focus-visible .now-title,
+      .now-more:hover,
+      .now-more:focus-visible {
+        color: var(--text);
         text-decoration: underline;
         text-underline-offset: 0.2em;
       }
@@ -937,8 +956,9 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .now-video {
-          width: 6rem;
+        .now-video,
+        .now-grid {
+          grid-template-columns: minmax(0, 1fr);
         }
       }
     </style>
@@ -966,7 +986,7 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
     </script>
   </head>
   <body>
-    <header>
+    <header class:list={{ wide }}>
       <nav class="site-nav" aria-label="Main navigation">
         <a class="site-brand" href="/" aria-label="GPS · Home">
           GPS

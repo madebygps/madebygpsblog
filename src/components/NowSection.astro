@@ -15,64 +15,66 @@ const [book, ...otherBooks] = currentBooks;
 {
   (video || book || latestPost) && (
     <section class="now" aria-labelledby="now-heading">
-      <h2 id="now-heading" class="reading-label">Now</h2>
-      <ul class="now-list">
-        {video && (
-          <li>
-            <a class="now-item" href={video.url}>
-              <img class="now-image now-video" src={video.thumbnail} alt="" width="320" height="180" loading="lazy" />
-              <span class="now-details">
-                <span class="now-kind">Latest video</span>
-                <span class="now-title">{video.title}</span>
-                <span class="now-meta">{formatDate(video.published)}</span>
-              </span>
-            </a>
-          </li>
-        )}
-        {book && (
-          <li>
-            <a class="now-item" href="/reading/">
-              {book.cover ? (
-                <img class="now-image now-book" src={book.cover} alt="" width="48" loading="lazy" />
-              ) : (
-                <span class="now-image now-book book-cover-empty" aria-hidden="true" />
-              )}
-              <span class="now-details">
-                <span class="now-kind">Reading</span>
-                <span class="now-title">{book.title}</span>
-                <span class="now-meta">
-                  by {book.author}
-                  {book.percent !== null && ` · ${book.percent}%`}
-                </span>
-                {otherBooks.length > 0 && (
-                  <span class="now-meta">Also {otherBooks.map((other) => other.title).join(', ')}</span>
+      <h2 id="now-heading" class="visually-hidden">Now</h2>
+      {video && (
+        <article class="now-panel">
+          <h3 class="reading-label">Latest video</h3>
+          <a class="now-link now-video" href={video.url}>
+            <img class="now-thumb" src={video.thumbnail} alt="" width="1280" height="720" loading="lazy" />
+            <span class="now-details">
+              <span class="now-title now-title-large">{video.title}</span>
+              <span class="now-meta">{formatDate(video.published)} · YouTube</span>
+            </span>
+          </a>
+        </article>
+      )}
+      {(book || latestPost) && (
+        <div class="now-grid">
+          {book && (
+            <article class="now-panel">
+              <h3 class="reading-label">Reading</h3>
+              <a class="now-link now-book" href="/reading/">
+                {book.cover ? (
+                  <img class="now-cover" src={book.cover} alt="" width="64" loading="lazy" />
+                ) : (
+                  <span class="now-cover book-cover-empty" aria-hidden="true" />
                 )}
-              </span>
-            </a>
-          </li>
-        )}
-        {latestPost && (
-          <li>
-            <a class="now-item" href={`/writing/${latestPost.id}/`}>
-              {latestPost.data.featureImage ? (
-                <img class="now-image now-video" src={latestPost.data.featureImage} alt="" width="320" height="180" loading="lazy" />
-              ) : (
-                <span class="now-image now-video now-tile" aria-hidden="true">
-                  {latestPost.data.tags[0] ?? 'Writing'}
+                <span class="now-details">
+                  <span class="now-title">{book.title}</span>
+                  <span class="now-meta">by {book.author}</span>
+                  {book.percent !== null && (
+                    <span class="progress" aria-hidden="true">
+                      <span style={`width: ${book.percent}%`} />
+                    </span>
+                  )}
+                  <span class="now-meta">
+                    {book.pages ? `Page ${book.page} of ${book.pages} · ${book.percent}%` : `Page ${book.page}`}
+                  </span>
                 </span>
+              </a>
+              {otherBooks.length > 0 && (
+                <p class="now-meta now-also">Also reading {otherBooks.map((other) => other.title).join(', ')}</p>
               )}
-              <span class="now-details">
-                <span class="now-kind">Latest post</span>
-                <span class="now-title">{latestPost.data.title}</span>
-                <span class="now-meta">{latestPost.data.description}</span>
-                <time class="now-meta" datetime={formatIsoDate(latestPost.data.pubDate)}>
-                  {formatDate(formatIsoDate(latestPost.data.pubDate))}
-                </time>
-              </span>
-            </a>
-          </li>
-        )}
-      </ul>
+              <a class="now-more" href="/reading/">All reading</a>
+            </article>
+          )}
+          {latestPost && (
+            <article class="now-panel">
+              <h3 class="reading-label">Writing</h3>
+              <a class="now-link" href={`/writing/${latestPost.id}/`}>
+                <span class="now-details">
+                  <span class="now-title">{latestPost.data.title}</span>
+                  <span class="now-meta">{latestPost.data.description}</span>
+                  <time class="now-meta" datetime={formatIsoDate(latestPost.data.pubDate)}>
+                    {formatDate(formatIsoDate(latestPost.data.pubDate))}
+                  </time>
+                </span>
+              </a>
+              <a class="now-more" href="/writing/">All writing</a>
+            </article>
+          )}
+        </div>
+      )}
     </section>
   )
 }

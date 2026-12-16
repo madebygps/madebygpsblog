@@ -28,7 +28,7 @@ The site is built with Astro and TypeScript, renders statically, supports Englis
 
 ## Brand Commitments
 
-The author's requested direction is a quiet personal profile. Keep it warm, calm, compact, and clear. Show a short bio, social links, and a "Now" section with the latest video, current reading, and latest post. Keep Writing and Reading in a stable shared header. The full post list lives at `/writing/`. The homepage also serves as the link-in-bio page, with `/links` redirecting home.
+The author's requested direction is a quiet personal profile. Keep it warm, calm, compact, and clear. Show a one-line bio, social links, and a "Now" dashboard with the latest video, current reading, and latest post. Keep Writing and Reading in a stable shared header. The full post list lives at `/writing/`. The homepage also serves as the link-in-bio page, with `/links` redirecting home.
 
 ## Evidence on Hand
 

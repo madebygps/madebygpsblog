@@ -22,7 +22,7 @@ function decode(text: string) {
 }
 
 // Reads the newest full video when the site builds. If YouTube does not answer,
-// the build continues and the home page leaves out the video row.
+// the build continues and the home page leaves out the video.
 export async function getLatestVideo(): Promise<Video | null> {
   try {
     const response = await fetch(FEED_URL, { signal: AbortSignal.timeout(10_000) });
@@ -36,11 +36,23 @@ export async function getLatestVideo(): Promise<Video | null> {
       id,
       title: decode(title),
       url: `https://www.youtube.com/watch?v=${id}`,
-      thumbnail: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
+      thumbnail: await pickThumbnail(id),
       published: published.slice(0, 10)
     };
   } catch (error) {
     console.warn(`Could not load the latest YouTube video: ${error instanceof Error ? error.message : error}`);
     return null;
   }
+}
+
+// YouTube makes the 1280px "maxresdefault" image only for some videos. "hqdefault" always exists.
+async function pickThumbnail(id: string) {
+  const sharp = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  try {
+    const response = await fetch(sharp, { method: 'HEAD', signal: AbortSignal.timeout(5_000) });
+    if (response.ok) return sharp;
+  } catch {
+    // Use the smaller image below.
+  }
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 }
