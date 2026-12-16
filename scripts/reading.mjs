@@ -5,6 +5,7 @@
 //   node scripts/reading.mjs start --isbn 9780063021426 [--pages 545] [--date 2026-12-16]
 //   node scripts/reading.mjs finish --book babel [--date 2026-12-16]
 //   node scripts/reading.mjs import-storygraph --file storygraph.csv
+//   node scripts/reading.mjs covers
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
@@ -108,8 +109,19 @@ function findBook(books, id) {
   return book;
 }
 
+async function request(url, attempts = 3) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
+    } catch (error) {
+      if (attempt === attempts) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+    }
+  }
+}
+
 async function fetchJson(url) {
-  const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
+  const response = await request(url);
   if (!response.ok) return null;
   return response.json();
 }
@@ -136,6 +148,34 @@ async function lookupIsbn(isbn) {
     pages: edition.number_of_pages ?? null,
     cover: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg` : null
   };
+}
+
+// Open Library has no image for many ISBNs, so search by title and author too,
+// then try Google Books.
+async function findCover({ title, author, isbn }) {
+  // Match on any author's last name, because StoryGraph sometimes lists a co-author first.
+  const lastNames = author.split(',').map((name) => name.trim().split(/\s+/).at(-1)?.toLowerCase()).filter(Boolean);
+  const search = new URLSearchParams({ title, limit: '10', fields: 'author_name,cover_i' });
+  const openLibrary = await fetchJson(`https://openlibrary.org/search.json?${search}`);
+  const coverId = openLibrary?.docs?.find(
+    (doc) => doc.cover_i > 0 && doc.author_name?.some((name) => lastNames.some((last) => name.toLowerCase().includes(last)))
+  )?.cover_i;
+  if (coverId) return `https://covers.openlibrary.org/b/id/${coverId}-L.jpg`;
+
+  const firstAuthor = author.split(',')[0].trim();
+  const queries = [isbn && `isbn:${isbn}`, `intitle:"${title}" inauthor:"${firstAuthor}"`].filter(Boolean);
+  for (const q of queries) {
+    const google = await fetchJson(`https://www.googleapis.com/books/v1/volumes?${new URLSearchParams({ q, maxResults: '5' })}`);
+    const image = google?.items?.map((item) => item.volumeInfo?.imageLinks?.thumbnail).find(Boolean);
+    if (image) return image.replace(/^http:/, 'https:').replace('&edge=curl', '');
+  }
+  return null;
+}
+
+async function coverWorks(url) {
+  const response = await request(url);
+  // Open Library sends a blank 1 pixel image instead of a 404 for some missing covers.
+  return response.ok && (await response.arrayBuffer()).byteLength > 2000;
 }
 
 async function logPage({ book: id, page, date }) {
@@ -170,7 +210,7 @@ async function startBook({ isbn: rawIsbn, pages, date }) {
     author: found.author,
     isbn,
     pages: pages ? readWholeNumber(pages, 'page count') : found.pages,
-    cover: found.cover,
+    cover: found.cover ?? (await findCover({ title: found.title, author: found.author, isbn })),
     status: 'reading',
     started: readDate(date),
     finished: null
@@ -271,13 +311,14 @@ async function importStoryGraph({ file }) {
     if (duplicate) continue;
 
     const found = isbn ? await lookupIsbn(isbn) : null;
+    const author = row.Authors || found?.author || 'Unknown author';
     books.push({
       id: uniqueId(books, title),
       title,
-      author: row.Authors || found?.author || 'Unknown author',
+      author,
       isbn,
       pages: found?.pages ?? null,
-      cover: found?.cover ?? (isbn ? `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false` : null),
+      cover: found?.cover ?? (await findCover({ title, author, isbn })),
       status,
       started,
       finished
@@ -288,11 +329,33 @@ async function importStoryGraph({ file }) {
   return `Reading: imported ${added} books from StoryGraph`;
 }
 
+// Finds a cover for every book whose cover is missing or no longer loads.
+async function fixCovers() {
+  const books = await loadBooks();
+  const stillMissing = [];
+  let fixed = 0;
+  for (const book of books) {
+    if (book.cover && (await coverWorks(book.cover))) continue;
+    const cover = await findCover(book);
+    if (cover && (await coverWorks(cover))) {
+      book.cover = cover;
+      fixed++;
+    } else {
+      book.cover = null;
+      stillMissing.push(book.id);
+    }
+  }
+  await saveBooks(books);
+  const note = stillMissing.length ? ` No cover found for: ${stillMissing.join(', ')}.` : '';
+  return `Reading: fixed ${fixed} covers.${note}`;
+}
+
 const commands = {
   log: logPage,
   start: startBook,
   finish: finishBook,
-  'import-storygraph': importStoryGraph
+  'import-storygraph': importStoryGraph,
+  covers: fixCovers
 };
 
 const { positionals, values } = parseArgs({

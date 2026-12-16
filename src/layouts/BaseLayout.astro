@@ -488,54 +488,6 @@ const {
         width: 100%;
       }
 
-      .book-group {
-        border-top: 1px solid var(--border);
-      }
-
-      .book-group + .book-group {
-        border-top: 0;
-      }
-
-      .book-group h3 {
-        border-bottom: 1px solid var(--border);
-        color: var(--text);
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        margin: 0;
-        padding: 0.55rem 0 0.45rem;
-        text-transform: uppercase;
-      }
-
-      .book-group + .book-group h3 {
-        padding-top: 1.35rem;
-      }
-
-      .book-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-
-      .book-list li {
-        align-items: baseline;
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        gap: 1rem;
-        justify-content: space-between;
-        padding: 0.45rem 0;
-      }
-
-      .book-list a {
-        text-decoration: none;
-      }
-
-      .book-list a:hover,
-      .book-list a:focus-visible {
-        text-decoration: underline;
-      }
-
       .book-author {
         color: var(--muted);
         flex-shrink: 0;
@@ -563,6 +515,10 @@ const {
         display: block;
         flex-shrink: 0;
         height: auto;
+      }
+
+      .book-cover-empty {
+        aspect-ratio: 2 / 3;
       }
 
       .now-reading {
@@ -778,8 +734,14 @@ const {
         margin-left: 0.25rem;
       }
 
-      .favorites-lede {
-        margin: -0.25rem 0 1.25rem;
+      .favorite-mark {
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.04em;
+        margin-left: 0.5rem;
+        text-transform: uppercase;
+        white-space: nowrap;
       }
 
       @media (max-width: 520px) {
@@ -790,12 +752,6 @@ const {
 
         .journal-link {
           gap: 0.75rem;
-        }
-
-        .book-list li {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 0.1rem;
         }
 
         .book-author {

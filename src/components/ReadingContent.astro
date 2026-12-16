@@ -1,5 +1,4 @@
 ---
-import BooksContent from './BooksContent.astro';
 import { HEAT_LEVELS, currentBooks, finishedByYear, formatDate, heatmap, stats } from '../lib/reading';
 
 const number = new Intl.NumberFormat('en-US');
@@ -9,11 +8,10 @@ const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 
 
 <section class="page-head">
   <h1>Reading</h1>
-  <p class="lede">What I’m reading now, how much I read each day, and the books I’ve finished.</p>
 </section>
 
 <section class="reading-section" aria-labelledby="current-heading">
-  <h2 id="current-heading" class="reading-label">Currently reading</h2>
+  <h2 id="current-heading" class="reading-label">Currently</h2>
   {
     currentBooks.length === 0 ? (
       <p class="empty-state">Nothing right now.</p>
@@ -21,7 +19,7 @@ const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 
       <ul class="now-reading">
         {currentBooks.map((book) => (
           <li class="now-reading-book">
-            {book.cover && <img class="book-cover" src={book.cover} alt="" width="72" loading="lazy" />}
+            {book.cover ? <img class="book-cover" src={book.cover} alt="" width="72" loading="lazy" /> : <span class="book-cover book-cover-empty" aria-hidden="true"></span>}
             <div class="now-reading-details">
               <p class="now-reading-title">{book.title}</p>
               <p class="book-author">by {book.author}</p>
@@ -46,7 +44,7 @@ const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 
 </section>
 
 <section class="reading-section" aria-labelledby="activity-heading">
-  <h2 id="activity-heading" class="reading-label">Pages per day</h2>
+  <h2 id="activity-heading" class="reading-label">Momentum</h2>
   <dl class="reading-stats">
     <div>
       <dt>Last 7 days</dt>
@@ -114,9 +112,14 @@ const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 
           <ul class="finished-list">
             {group.books.map((book) => (
               <li>
-                {book.cover && <img class="book-cover" src={book.cover} alt="" width="36" loading="lazy" />}
+                {book.cover ? <img class="book-cover" src={book.cover} alt="" width="36" loading="lazy" /> : <span class="book-cover book-cover-empty" aria-hidden="true"></span>}
                 <span class="finished-title">
                   {book.title} <span class="book-author">by {book.author}</span>
+                  {book.favorite && (
+                    <span class="favorite-mark">
+                      <span aria-hidden="true">★</span> Favorite
+                    </span>
+                  )}
                 </span>
                 {book.finished && (
                   <span class="journal-date">{formatDate(book.finished, { month: 'short', day: 'numeric' })}</span>
@@ -129,12 +132,6 @@ const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 
     </section>
   )
 }
-
-<section class="reading-section" aria-labelledby="favorites-heading">
-  <h2 id="favorites-heading" class="reading-label">Favorites</h2>
-  <p class="lede favorites-lede">Books that helped me learn, grow, and become a better person.</p>
-  <BooksContent />
-</section>
 
 <script is:inline>
   for (const scroller of document.querySelectorAll('[data-heatmap]')) {

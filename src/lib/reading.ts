@@ -13,6 +13,7 @@ export type Book = {
   finished: string | null;
   // Page where tracking started, for books begun partway through (such as a combined edition).
   startPage?: number;
+  favorite?: boolean;
 };
 
 export type HeatDay = { date: string; pages: number; level: 0 | 1 | 2 | 3 | 4 } | null;

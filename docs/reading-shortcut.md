@@ -108,9 +108,20 @@ You can edit `src/data/reading/books.json` directly, on GitHub or locally. A boo
 - `status` is `reading` or `finished`. A finished book also has `"finished": "YYYY-MM-DD"`. A book you are reading has `"finished": null`.
 - If you do not know `isbn`, `pages`, `cover`, or `started`, set it to `null`. Without `pages`, the page shows no progress bar.
 - Optional: add `"startPage": 416` if you start tracking partway into a book, for example a combined edition where you already read the first book. The heat map then counts pages only after that page.
+- Optional: add `"favorite": true` to show a star and "Favorite" next to the book in the finished list.
 - `id` must be unique. The log uses it.
 
-## 8. Import from StoryGraph
+## 8. Fix missing covers
+
+Run this from the repository folder:
+
+```sh
+node scripts/reading.mjs covers
+```
+
+It checks every cover link. If a cover is missing or does not load, it searches Open Library by ISBN, then by title and author, then Google Books. It lists the books it could not find a cover for. For those, paste an image URL into `cover` by hand.
+
+## 9. Import from StoryGraph
 
 1. On StoryGraph, go to Manage Account > Export StoryGraph Library. Download the CSV.
 2. Run this from the repository folder:

@@ -22,7 +22,7 @@ The home page opens with a one-line bio and five small social icons. Four plain 
 
 Writing shows titles beside small year labels, with a topic selector that opens the existing tag routes. Keep summaries, per-post dates, and tag chips out of the archive. About uses plain paragraphs and links to the Reading page. Posts retain their dates, descriptions, tags, and readable article links.
 
-Reading (`/reading/`) shows current books with a thin progress rule, pages-per-day stats, a monochrome heat map, finished books by year, and the favorites list. It uses ruled rows like the rest of the site. The heat map is the only chart: plain square cells in `--heat-0` to `--heat-4`, computed at build time, with no tooltips library or animation. Data lives in `src/data/reading/`; see `docs/reading-shortcut.md`.
+Reading (`/reading/`) shows current books with a thin progress rule, a momentum section with stats and a monochrome heat map, and finished books by year. Favorites are marked inline in the finished list with a star and a small mono "Favorite" label. It uses ruled rows like the rest of the site. The heat map is the only chart: plain square cells in `--heat-0` to `--heat-4`, computed at build time, with no tooltips library or animation. Data lives in `src/data/reading/`; see `docs/reading-shortcut.md`.
 
 The header contains GPS, Writing, and About. The footer links “Made with Astro and Azure” to this repository and retains the language switch. `/links` redirects permanently to `/`.
 

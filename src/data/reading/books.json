@@ -19,7 +19,8 @@
     "cover": "https://covers.openlibrary.org/b/id/8283870-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2019-04-01"
+    "finished": "2019-04-01",
+    "favorite": true
   },
   {
     "id": "fahrenheit-451",
@@ -41,7 +42,8 @@
     "cover": "https://covers.openlibrary.org/b/id/15143363-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2025-08-07"
+    "finished": "2025-08-07",
+    "favorite": true
   },
   {
     "id": "my-voice",
@@ -49,7 +51,7 @@
     "author": "Angie Martinez",
     "isbn": "9781101990353",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781101990353-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/8848090-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -74,7 +76,8 @@
     "cover": "https://covers.openlibrary.org/b/id/14805245-L.jpg",
     "status": "finished",
     "started": "2025-08-17",
-    "finished": "2025-08-22"
+    "finished": "2025-08-22",
+    "favorite": true
   },
   {
     "id": "digital-minimalism",
@@ -82,10 +85,11 @@
     "author": "Cal Newport",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/8507540-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2019-03-03"
+    "finished": "2019-03-03",
+    "favorite": true
   },
   {
     "id": "lincoln-s-mentors",
@@ -104,10 +108,11 @@
     "author": "George Spafford, Gene Kim, Kevin Behr",
     "isbn": "9781942788324",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781942788324-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/9151976-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2018-06-21"
+    "finished": "2018-06-21",
+    "favorite": true
   },
   {
     "id": "courage-is-calling",
@@ -148,10 +153,11 @@
     "author": "Lulu Miller",
     "isbn": "9781805331926",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781805331926-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/9423979-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2024-06-17"
+    "finished": "2024-06-17",
+    "favorite": true
   },
   {
     "id": "the-daily-stoic",
@@ -159,10 +165,11 @@
     "author": "Stephen Hanselman, Ryan Holiday",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/13098570-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": null
+    "finished": null,
+    "favorite": true
   },
   {
     "id": "why-we-sleep",
@@ -173,7 +180,8 @@
     "cover": "https://covers.openlibrary.org/b/id/14409715-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2021-10-15"
+    "finished": "2021-10-15",
+    "favorite": true
   },
   {
     "id": "five-presidents",
@@ -192,7 +200,7 @@
     "author": "Brandon Turner",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/8731272-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -217,7 +225,8 @@
     "cover": "https://covers.openlibrary.org/b/id/6550472-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2024-05-22"
+    "finished": "2024-05-22",
+    "favorite": true
   },
   {
     "id": "learn-c-in-one-day-and-learn-it-well",
@@ -225,7 +234,7 @@
     "author": "Jamie Chan, LCF Publishing",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/12267257-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -239,7 +248,8 @@
     "cover": "https://covers.openlibrary.org/b/id/1237716-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": null
+    "finished": null,
+    "favorite": true
   },
   {
     "id": "becoming-earth",
@@ -272,7 +282,8 @@
     "cover": "https://covers.openlibrary.org/b/id/14817083-L.jpg",
     "status": "finished",
     "started": "2025-08-09",
-    "finished": "2025-08-17"
+    "finished": "2025-08-17",
+    "favorite": true
   },
   {
     "id": "michael-crichton-s-jurassic-world",
@@ -303,10 +314,11 @@
     "author": "Stephen Hanselman, Ryan Holiday",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/10491929-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2020-12-12"
+    "finished": "2020-12-12",
+    "favorite": true
   },
   {
     "id": "jurassic-park",
@@ -328,7 +340,8 @@
     "cover": "https://covers.openlibrary.org/b/id/8885976-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": null
+    "finished": null,
+    "favorite": true
   },
   {
     "id": "elon-musk",
@@ -369,10 +382,11 @@
     "author": "R.F. Kuang",
     "isbn": "9780063282056",
     "pages": 560,
-    "cover": "https://covers.openlibrary.org/b/isbn/9780063282056-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/12468631-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2024-09-22"
+    "finished": "2024-09-22",
+    "favorite": true
   },
   {
     "id": "all-about-love",
@@ -380,10 +394,11 @@
     "author": "bell hooks",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/42317-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": null
+    "finished": null,
+    "favorite": true
   },
   {
     "id": "range",
@@ -391,7 +406,7 @@
     "author": "David Epstein",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/8782615-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -405,7 +420,8 @@
     "cover": "https://covers.openlibrary.org/b/id/8899684-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2020-07-21"
+    "finished": "2020-07-21",
+    "favorite": true
   },
   {
     "id": "the-boron-letters",
@@ -413,7 +429,7 @@
     "author": "Bond Halbert, Gary Halbert",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/12385139-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2019-11-03"
@@ -438,7 +454,8 @@
     "cover": "https://covers.openlibrary.org/b/id/10669433-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2020-01-11"
+    "finished": "2020-01-11",
+    "favorite": true
   },
   {
     "id": "1984",
@@ -446,7 +463,7 @@
     "author": "George Orwell",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/9267242-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2025-07-30"
@@ -482,7 +499,8 @@
     "cover": "https://covers.openlibrary.org/b/id/15256763-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2017-07-31"
+    "finished": "2017-07-31",
+    "favorite": true
   },
   {
     "id": "east-of-eden",
@@ -501,7 +519,7 @@
     "author": "Dagogo Altraide",
     "isbn": "9781633537514",
     "pages": 337,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781633537514-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/10857210-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2019-04-18"
@@ -523,7 +541,7 @@
     "author": "Luke Burgis",
     "isbn": "9781250262493",
     "pages": 272,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781250262493-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/10580856-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -534,10 +552,11 @@
     "author": "Alain de Botton",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/10329695-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": null
+    "finished": null,
+    "favorite": true
   },
   {
     "id": "getting-past-your-past",
@@ -592,7 +611,8 @@
     "cover": "https://covers.openlibrary.org/b/id/474243-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": null
+    "finished": null,
+    "favorite": true
   },
   {
     "id": "the-untethered-soul",
@@ -611,10 +631,11 @@
     "author": "Ryan Holiday",
     "isbn": "9780593191705",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9780593191705-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/12996579-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2022-10-30"
+    "finished": "2022-10-30",
+    "favorite": true
   },
   {
     "id": "recoding-america",
@@ -622,10 +643,11 @@
     "author": "Jennifer Pahlka",
     "isbn": "9781250266767",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781250266767-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/14400207-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2024-01-31"
+    "finished": "2024-01-31",
+    "favorite": true
   },
   {
     "id": "the-youtube-formula",
@@ -633,7 +655,7 @@
     "author": "Derral Eves",
     "isbn": "9781119716044",
     "pages": 352,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781119716044-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/11541178-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2022-10-11"
@@ -655,7 +677,7 @@
     "author": "Adam Grant",
     "isbn": "9780698405776",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9780698405776-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/8237054-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2020-10-14"
@@ -680,7 +702,8 @@
     "cover": "https://covers.openlibrary.org/b/id/8780415-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2019-12-31"
+    "finished": "2019-12-31",
+    "favorite": true
   },
   {
     "id": "how-music-got-free",
@@ -699,7 +722,7 @@
     "author": "Charles Duhigg",
     "isbn": "1409038696",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/1409038696-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/9078085-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -743,7 +766,7 @@
     "author": "Andrew Tobias, Zac Bissonnette",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/6462738-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2016-05-12"
@@ -768,7 +791,8 @@
     "cover": "https://covers.openlibrary.org/b/id/14610556-L.jpg",
     "status": "finished",
     "started": "2024-10-08",
-    "finished": "2024-11-09"
+    "finished": "2024-11-09",
+    "favorite": true
   },
   {
     "id": "hacker-hoaxer-whistleblower-spy",
@@ -776,7 +800,7 @@
     "author": "Gabriella Coleman",
     "isbn": "9781781685846",
     "pages": 436,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781781685846-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/8054336-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2016-08-25"
@@ -787,7 +811,7 @@
     "author": "Ryan Holiday",
     "isbn": "9781788166294",
     "pages": 374,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781788166294-L.jpg?default=false",
+    "cover": null,
     "status": "finished",
     "started": "2025-12-01",
     "finished": "2025-12-30"
@@ -798,7 +822,7 @@
     "author": "Max Tegmark",
     "isbn": "9781101946602",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781101946602-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/10239283-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -842,7 +866,7 @@
     "author": "Steve Brusatte",
     "isbn": "9780062490452",
     "pages": 404,
-    "cover": "https://covers.openlibrary.org/b/isbn/9780062490452-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/8797646-L.jpg",
     "status": "finished",
     "started": "2025-12-30",
     "finished": "2026-01-31"
@@ -864,7 +888,7 @@
     "author": "Corey Breier",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/15541940-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2017-01-08"
@@ -886,7 +910,7 @@
     "author": "Dennis DeSantis",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/8565719-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -897,7 +921,7 @@
     "author": "Robert M. Pirsig",
     "isbn": "9780099322610",
     "pages": 436,
-    "cover": "https://covers.openlibrary.org/b/isbn/9780099322610-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/10673266-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2025-02-16"
@@ -919,7 +943,7 @@
     "author": "Barbara Oakley",
     "isbn": "9781101621615",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781101621615-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/8352403-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -930,7 +954,7 @@
     "author": "Katherine G. Johnson, Joylette Hylick, Katherine Moore",
     "isbn": "9780062897695",
     "pages": 256,
-    "cover": "https://covers.openlibrary.org/b/isbn/9780062897695-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/11152500-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2024-08-24"
@@ -963,7 +987,7 @@
     "author": "Marie Kondo",
     "isbn": "9781607747314",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781607747314-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/7367218-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2016-05-01"
@@ -1007,10 +1031,11 @@
     "author": "Bessel van der Kolk",
     "isbn": "9781101608302",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781101608302-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/8315367-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2018-12-27"
+    "finished": "2018-12-27",
+    "favorite": true
   },
   {
     "id": "foundation",
@@ -1029,7 +1054,7 @@
     "author": "John Willis, Gene Kim, Patrick Debois",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/10860557-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -1040,10 +1065,11 @@
     "author": "Ted Chiang",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/8793546-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2024-04-23"
+    "finished": "2024-04-23",
+    "favorite": true
   },
   {
     "id": "invisible",
@@ -1073,7 +1099,7 @@
     "author": "Mark Manson",
     "isbn": "9780063456242",
     "pages": null,
-    "cover": "https://covers.openlibrary.org/b/isbn/9780063456242-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/8231990-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2017-09-16"
@@ -1084,7 +1110,7 @@
     "author": "John Williams",
     "isbn": "9781590178218",
     "pages": 305,
-    "cover": "https://covers.openlibrary.org/b/isbn/9781590178218-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/746850-L.jpg",
     "status": "finished",
     "started": "2026-02-02",
     "finished": "2026-07-23"
@@ -1095,10 +1121,11 @@
     "author": "Ryan Holiday",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/9130310-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2019-10-12"
+    "finished": "2019-10-12",
+    "favorite": true
   },
   {
     "id": "how-to-fail-at-almost-everything-and-still-win-big",
@@ -1106,7 +1133,7 @@
     "author": "Scott Adams",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/11981143-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2016-07-12"
@@ -1120,7 +1147,8 @@
     "cover": "https://covers.openlibrary.org/b/id/12664855-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2022-04-08"
+    "finished": "2022-04-08",
+    "favorite": true
   },
   {
     "id": "creativity-inc",
@@ -1128,7 +1156,7 @@
     "author": "Amy Wallace, Ed Catmull",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/13124793-L.jpg",
     "status": "finished",
     "started": null,
     "finished": "2016-09-17"
@@ -1161,7 +1189,7 @@
     "author": "Donald Sull",
     "isbn": "9780544409903",
     "pages": 280,
-    "cover": "https://covers.openlibrary.org/b/isbn/9780544409903-L.jpg?default=false",
+    "cover": "https://covers.openlibrary.org/b/id/11087965-L.jpg",
     "status": "finished",
     "started": null,
     "finished": null
@@ -1172,9 +1200,46 @@
     "author": "Vivek H. Murthy",
     "isbn": null,
     "pages": null,
-    "cover": null,
+    "cover": "https://covers.openlibrary.org/b/id/14020867-L.jpg",
     "status": "finished",
     "started": null,
-    "finished": "2021-12-26"
+    "finished": "2021-12-26",
+    "favorite": true
+  },
+  {
+    "id": "the-coming-wave",
+    "title": "The Coming Wave",
+    "author": "Mustafa Suleyman",
+    "isbn": null,
+    "pages": null,
+    "cover": "https://covers.openlibrary.org/b/id/15104845-L.jpg",
+    "status": "finished",
+    "started": null,
+    "finished": null,
+    "favorite": true
+  },
+  {
+    "id": "what-s-our-problem",
+    "title": "What’s Our Problem?",
+    "author": "Tim Urban",
+    "isbn": null,
+    "pages": null,
+    "cover": "https://covers.openlibrary.org/b/id/13323691-L.jpg",
+    "status": "finished",
+    "started": null,
+    "finished": null,
+    "favorite": true
+  },
+  {
+    "id": "i-will-teach-you-to-be-rich",
+    "title": "I Will Teach You to Be Rich",
+    "author": "Ramit Sethi",
+    "isbn": null,
+    "pages": null,
+    "cover": "https://covers.openlibrary.org/b/id/6305971-L.jpg",
+    "status": "finished",
+    "started": null,
+    "finished": null,
+    "favorite": true
   }
 ]
