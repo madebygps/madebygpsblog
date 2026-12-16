@@ -8,7 +8,7 @@ on:
     branches:
       - main
   workflow_dispatch:
-  # Rebuild daily so the reading streak and heat map move to the new day.
+  # Rebuild daily to refresh the Readwise Books and YouTube feeds.
   schedule:
     - cron: '15 5 * * *'
 
@@ -36,7 +36,14 @@ jobs:
         run: npm ci
 
       - name: Build site
-        run: npm run build
+        env:
+          READWISE_BOOKS_PUBLIC_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.READWISE_BOOKS_PUBLIC_TOKEN || '' }}
+        run: |
+          if [[ "$GITHUB_REF" == "refs/heads/main" && -z "$READWISE_BOOKS_PUBLIC_TOKEN" ]]; then
+            echo "::error::Set the READWISE_BOOKS_PUBLIC_TOKEN Actions secret before deploying."
+            exit 1
+          fi
+          npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

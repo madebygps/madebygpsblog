@@ -1,6 +1,6 @@
 ---
 import { formatIsoDate, type BlogPost } from '../lib/posts';
-import { currentBooks, formatDate } from '../lib/reading';
+import { formatDate, getReading } from '../lib/reading';
 import { getLatestVideo } from '../lib/youtube';
 
 type Props = {
@@ -8,8 +8,8 @@ type Props = {
 };
 
 const { latestPost } = Astro.props;
-const video = await getLatestVideo();
-const [book, ...otherBooks] = currentBooks;
+const [video, reading] = await Promise.all([getLatestVideo(), getReading()]);
+const [book, ...otherBooks] = reading?.currentBooks ?? [];
 ---
 
 {
@@ -41,15 +41,7 @@ const [book, ...otherBooks] = currentBooks;
                 )}
                 <span class="now-details">
                   <span class="now-title">{book.title}</span>
-                  <span class="now-meta">by {book.author}</span>
-                  {book.percent !== null && (
-                    <span class="progress" aria-hidden="true">
-                      <span style={`width: ${book.percent}%`} />
-                    </span>
-                  )}
-                  <span class="now-meta">
-                    {book.pages ? `Page ${book.page} of ${book.pages} · ${book.percent}%` : `Page ${book.page}`}
-                  </span>
+                  {book.author && <span class="now-meta">by {book.author}</span>}
                 </span>
               </a>
               {otherBooks.length > 0 && (
