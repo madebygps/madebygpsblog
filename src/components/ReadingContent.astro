@@ -1,200 +1,137 @@
 ---
-import { HEAT_LEVELS, currentBooks, finishedBooks, finishedCategories, finishedYears, formatDate, heatmap, stats } from '../lib/reading';
+import { formatDate, getReading } from '../lib/reading';
 
+const reading = await getReading();
+const years = [...new Set(reading?.finishedBooks.flatMap((book) => book.year ? [book.year] : []))];
+const currentYear = reading?.stats.year.toString();
 const number = new Intl.NumberFormat('en-US');
 const plural = (count: number, word: string) => `${number.format(count)} ${word}${count === 1 ? '' : 's'}`;
-const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 1] ? `${min} to ${HEAT_LEVELS[i + 1] - 1} pages` : `${min}+ pages`))];
+
+function formatDuration(seconds: number) {
+  if (seconds > 0 && seconds < 60) return '<1 min';
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  return hours ? `${number.format(hours)} hr ${minutes} min` : `${minutes} min`;
+}
 ---
 
 <section class="page-head">
   <h1>Reading</h1>
 </section>
 
-<section class="reading-section" aria-labelledby="current-heading">
-  <h2 id="current-heading" class="reading-label">Currently</h2>
-  {
-    currentBooks.length === 0 ? (
-      <p class="empty-state">Nothing right now.</p>
-    ) : (
-      <ul class="now-reading">
-        {currentBooks.map((book) => (
-          <li class="now-reading-book">
-            {book.cover ? <img class="book-cover" src={book.cover} alt="" width="72" loading="lazy" /> : <span class="book-cover book-cover-empty" aria-hidden="true"></span>}
-            <div class="now-reading-details">
-              <p class="now-reading-title">{book.title}</p>
-              <p class="book-author">by {book.author}</p>
-              {book.percent !== null && (
-                <div class="progress" aria-hidden="true">
-                  <span style={`width: ${book.percent}%`} />
-                </div>
+{reading ? (
+  <>
+    <section class="reading-section" aria-labelledby="current-heading">
+      <h2 id="current-heading" class="reading-label">Currently</h2>
+      {reading.currentBooks.length ? (
+        <ul class="now-reading">
+          {reading.currentBooks.map((book) => (
+            <li class="now-reading-book">
+              {book.cover ? (
+                <img class="book-cover" src={book.cover} alt="" width="72" loading="lazy" />
+              ) : (
+                <span class="book-cover book-cover-empty" aria-hidden="true" />
               )}
-              <p class="reading-meta">
-                {book.pages ? `Page ${book.page} of ${book.pages} · ${book.percent}%` : `Page ${book.page}`}
-                {book.started && ` · Started ${formatDate(book.started, { month: 'short', day: 'numeric' })}`}
-              </p>
-              {book.daysLeft && (
-                <p class="reading-meta">About {plural(book.daysLeft, 'day')} left at this pace</p>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-</section>
+              <div class="now-reading-details">
+                <p class="now-reading-title">{book.title}</p>
+                {book.author && <p class="book-author">by {book.author}</p>}
+                {book.started && (
+                  <p class="reading-meta">Started <time datetime={book.started}>{formatDate(book.started)}</time></p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-state">Nothing right now.</p>
+      )}
+    </section>
 
-<section class="reading-section" aria-labelledby="activity-heading">
-  <h2 id="activity-heading" class="reading-label">Momentum</h2>
-  <dl class="reading-stats">
-    <div>
-      <dt>Last 7 days</dt>
-      <dd>{plural(stats.lastSevenDays, 'page')}</dd>
-    </div>
-    <div>
-      <dt>In {stats.year}</dt>
-      <dd>{plural(stats.thisYear, 'page')}</dd>
-    </div>
-    <div>
-      <dt>Finished in {stats.year}</dt>
-      <dd>{plural(stats.booksThisYear, 'book')}</dd>
-    </div>
-    <div>
-      <dt>Streak</dt>
-      <dd>{plural(stats.streak, 'day')}</dd>
-    </div>
-  </dl>
+    <section class="reading-section" aria-labelledby="activity-heading">
+      <h2 id="activity-heading" class="reading-label">Reading in {currentYear}</h2>
+      <dl class="reading-stats">
+        <div>
+          <dt>Books finished</dt>
+          <dd>{number.format(reading.stats.books_finished)}</dd>
+        </div>
+        <div>
+          <dt>Sessions</dt>
+          <dd>{number.format(reading.stats.session_count)}</dd>
+        </div>
+        <div>
+          <dt>Reading time</dt>
+          <dd>{formatDuration(reading.stats.total_time_seconds)}</dd>
+        </div>
+      </dl>
+    </section>
 
-  <div class="heatmap-scroll" data-heatmap>
-    <div
-      class="heatmap"
-      role="img"
-      aria-label={`${plural(heatmap.totalPages, 'page')} read on ${plural(heatmap.activeDays, 'day')} in the last year.`}
-    >
-      <div class="heatmap-weekdays" aria-hidden="true">
-        <span>Mon</span>
-        <span>Wed</span>
-        <span>Fri</span>
-      </div>
-      <div class="heatmap-months" aria-hidden="true">
-        {heatmap.months.map((month) => <span style={`grid-column: ${month.column}`}>{month.label}</span>)}
-      </div>
-      <div class="heatmap-grid" aria-hidden="true">
-        {heatmap.weeks.map((week) =>
-          week.map((day) =>
-            day ? (
-              <span
-                class="heat-cell"
-                data-level={day.level}
-                title={`${formatDate(day.date)}: ${plural(day.pages, 'page')}`}
-              />
-            ) : (
-              <span class="heat-cell is-future" />
-            )
-          )
-        )}
-      </div>
-    </div>
-  </div>
-  <div class="heatmap-legend" aria-hidden="true">
-    <span>Less</span>
-    {levelNames.map((name, level) => <span class="heat-cell" data-level={level} title={name} />)}
-    <span>More</span>
-  </div>
-</section>
-
-{
-  finishedBooks.length > 0 && (
     <section class="reading-section" aria-labelledby="finished-heading">
       <h2 id="finished-heading" class="reading-label">Finished</h2>
-      <form class="book-filters" data-book-filters hidden>
-        <label>
-          Year
-          <select name="year">
-            <option value="">All years</option>
-            {finishedYears.map((year) => <option value={year} selected={year === '2026'}>{year}</option>)}
-            {finishedBooks.some((book) => !book.year) && <option value="none">No date</option>}
-          </select>
-        </label>
-        <label>
-          Category
-          <select name="category">
-            <option value="">All categories</option>
-            {finishedCategories.map((category) => <option value={category}>{category}</option>)}
-          </select>
-        </label>
-        <label class="book-filter-check">
-          <input type="checkbox" name="favorite" />
-          Favorites only
-        </label>
-      </form>
-      <p class="book-count" data-book-count aria-live="polite">{plural(finishedBooks.length, 'book')}</p>
-      <div class="book-table-scroll">
-        <table class="book-table">
-          <thead>
-            <tr>
-              <th scope="col" class="book-table-favorite">
-                <span aria-hidden="true">★</span>
-                <span class="visually-hidden">Favorite</span>
-              </th>
-              <th scope="col">Title</th>
-              <th scope="col">Author</th>
-              <th scope="col">Category</th>
-              <th scope="col" class="book-table-date">Finished</th>
-            </tr>
-          </thead>
-          <tbody>
-            {finishedBooks.map((book) => (
-              <tr data-year={book.year ?? 'none'} data-category={book.category ?? ''} data-favorite={book.favorite ? 'true' : 'false'}>
-                <td class="book-table-favorite">
-                  {book.favorite && (
-                    <>
-                      <span aria-hidden="true">★</span>
-                      <span class="visually-hidden">Favorite</span>
-                    </>
-                  )}
-                </td>
-                <td class="book-table-title">{book.title}</td>
-                <td>{book.author}</td>
-                <td>{book.category}</td>
-                <td class="book-table-date">{book.finished ? formatDate(book.finished) : 'No date'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="empty-state" data-book-empty hidden>No books match these filters.</p>
+      {reading.finishedBooks.length ? (
+        <>
+          {years.length > 0 && (
+            <div class="book-filters" data-book-filters hidden>
+              <label>
+                Year
+                <select data-book-year>
+                  <option value="">All years</option>
+                  {years.map((year) => <option value={year} selected={year === currentYear}>{year}</option>)}
+                  {reading.finishedBooks.some((book) => !book.year) && <option value="none">No date</option>}
+                </select>
+              </label>
+            </div>
+          )}
+          <p class="book-count" data-book-count aria-live="polite">{plural(reading.finishedBooks.length, 'book')}</p>
+          <div class="book-table-scroll">
+            <table class="book-table">
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Author</th>
+                  <th scope="col" class="book-table-date">Finished</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reading.finishedBooks.map((book) => (
+                  <tr data-year={book.year ?? 'none'}>
+                    <td class="book-table-title">{book.title}</td>
+                    <td>{book.author}</td>
+                    <td class="book-table-date">
+                      {book.finished ? <time datetime={book.finished}>{formatDate(book.finished)}</time> : 'No date'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="empty-state" data-book-empty hidden>No books match this year.</p>
+        </>
+      ) : (
+        <p class="empty-state">No finished books yet.</p>
+      )}
     </section>
-  )
-}
+  </>
+) : (
+  <p class="empty-state">Reading data is unavailable.</p>
+)}
 
 <script is:inline>
-  for (const scroller of document.querySelectorAll('[data-heatmap]')) {
-    scroller.scrollLeft = scroller.scrollWidth;
-  }
-
   const filters = document.querySelector('[data-book-filters]');
   if (filters) {
+    const year = filters.querySelector('[data-book-year]');
     const rows = [...document.querySelectorAll('.book-table tbody tr')];
     const count = document.querySelector('[data-book-count]');
     const empty = document.querySelector('[data-book-empty]');
     const update = () => {
-      const year = filters.elements.year.value;
-      const category = filters.elements.category.value;
-      const favorite = filters.elements.favorite.checked;
       let shown = 0;
       for (const row of rows) {
-        const match =
-          (!year || row.dataset.year === year) &&
-          (!category || row.dataset.category === category) &&
-          (!favorite || row.dataset.favorite === 'true');
-        row.hidden = !match;
-        if (match) shown++;
+        row.hidden = year.value !== '' && row.dataset.year !== year.value;
+        if (!row.hidden) shown++;
       }
-      count.textContent = `${shown} ${shown === 1 ? 'book' : 'books'}`;
+      count.textContent = `${shown.toLocaleString('en-US')} ${shown === 1 ? 'book' : 'books'}`;
       empty.hidden = shown > 0;
     };
-    filters.addEventListener('change', update);
-    filters.addEventListener('submit', (event) => event.preventDefault());
+    year.addEventListener('change', update);
     filters.hidden = false;
     update();
   }
