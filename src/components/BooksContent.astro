@@ -87,15 +87,10 @@ const shelves: { name: string; books: Book[] }[] = [
 ];
 ---
 
-<section class="page-head">
-  <h1>Books</h1>
-  <p class="profile-bio">Books that helped me learn, grow, and become a better person.</p>
-</section>
-
 {
   shelves.map((shelf) => (
     <section class="book-group">
-      <h2>{shelf.name}</h2>
+      <h3>{shelf.name}</h3>
       <ul class="book-list">
         {shelf.books.map((book) => (
           <li>

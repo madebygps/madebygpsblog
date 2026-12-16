@@ -12,7 +12,9 @@ A personal blog built with Astro (static output) and hosted on GitHub Pages.
 - `src/components/` - reusable page pieces.
 - `src/content/blog/` - blog posts as Markdown.
 - `src/content.config.ts` - the schema every blog post must follow.
-- `src/lib/` - helper functions (e.g. tag slug).
+- `src/lib/` - helper functions (e.g. tag slug, reading stats).
+- `src/data/reading/` - reading tracker data: `books.json` and `log.csv`. Update it with `scripts/reading.mjs`, not by hand when possible.
+- `scripts/reading.mjs` - CLI for the reading tracker (`log`, `start`, `finish`, `import-storygraph`). The "Reading update" workflow runs it. See `docs/reading-shortcut.md`.
 - `public/` - static assets copied as-is.
 
 ## Commands

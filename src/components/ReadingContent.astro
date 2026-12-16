@@ -1,0 +1,143 @@
+---
+import BooksContent from './BooksContent.astro';
+import { HEAT_LEVELS, currentBooks, finishedByYear, formatDate, heatmap, stats } from '../lib/reading';
+
+const number = new Intl.NumberFormat('en-US');
+const plural = (count: number, word: string) => `${number.format(count)} ${word}${count === 1 ? '' : 's'}`;
+const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 1] ? `${min} to ${HEAT_LEVELS[i + 1] - 1} pages` : `${min}+ pages`))];
+---
+
+<section class="page-head">
+  <h1>Reading</h1>
+  <p class="lede">What I’m reading now, how much I read each day, and the books I’ve finished.</p>
+</section>
+
+<section class="reading-section" aria-labelledby="current-heading">
+  <h2 id="current-heading" class="reading-label">Currently reading</h2>
+  {
+    currentBooks.length === 0 ? (
+      <p class="empty-state">Nothing right now.</p>
+    ) : (
+      <ul class="now-reading">
+        {currentBooks.map((book) => (
+          <li class="now-reading-book">
+            {book.cover && <img class="book-cover" src={book.cover} alt="" width="72" loading="lazy" />}
+            <div class="now-reading-details">
+              <p class="now-reading-title">{book.title}</p>
+              <p class="book-author">by {book.author}</p>
+              {book.percent !== null && (
+                <div class="progress" aria-hidden="true">
+                  <span style={`width: ${book.percent}%`} />
+                </div>
+              )}
+              <p class="reading-meta">
+                {book.pages ? `Page ${book.page} of ${book.pages} · ${book.percent}%` : `Page ${book.page}`}
+                {book.started && ` · Started ${formatDate(book.started, { month: 'short', day: 'numeric' })}`}
+              </p>
+              {book.daysLeft && (
+                <p class="reading-meta">About {plural(book.daysLeft, 'day')} left at this pace</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<section class="reading-section" aria-labelledby="activity-heading">
+  <h2 id="activity-heading" class="reading-label">Pages per day</h2>
+  <dl class="reading-stats">
+    <div>
+      <dt>Last 7 days</dt>
+      <dd>{plural(stats.lastSevenDays, 'page')}</dd>
+    </div>
+    <div>
+      <dt>In {stats.year}</dt>
+      <dd>{plural(stats.thisYear, 'page')}</dd>
+    </div>
+    <div>
+      <dt>Finished in {stats.year}</dt>
+      <dd>{plural(stats.booksThisYear, 'book')}</dd>
+    </div>
+    <div>
+      <dt>Streak</dt>
+      <dd>{plural(stats.streak, 'day')}</dd>
+    </div>
+  </dl>
+
+  <div class="heatmap-scroll" data-heatmap>
+    <div
+      class="heatmap"
+      role="img"
+      aria-label={`${plural(heatmap.totalPages, 'page')} read on ${plural(heatmap.activeDays, 'day')} in the last year.`}
+    >
+      <div class="heatmap-weekdays" aria-hidden="true">
+        <span>Mon</span>
+        <span>Wed</span>
+        <span>Fri</span>
+      </div>
+      <div class="heatmap-months" aria-hidden="true">
+        {heatmap.months.map((month) => <span style={`grid-column: ${month.column}`}>{month.label}</span>)}
+      </div>
+      <div class="heatmap-grid" aria-hidden="true">
+        {heatmap.weeks.map((week) =>
+          week.map((day) =>
+            day ? (
+              <span
+                class="heat-cell"
+                data-level={day.level}
+                title={`${formatDate(day.date)}: ${plural(day.pages, 'page')}`}
+              />
+            ) : (
+              <span class="heat-cell is-future" />
+            )
+          )
+        )}
+      </div>
+    </div>
+  </div>
+  <div class="heatmap-legend" aria-hidden="true">
+    <span>Less</span>
+    {levelNames.map((name, level) => <span class="heat-cell" data-level={level} title={name} />)}
+    <span>More</span>
+  </div>
+</section>
+
+{
+  finishedByYear.length > 0 && (
+    <section class="reading-section" aria-labelledby="finished-heading">
+      <h2 id="finished-heading" class="reading-label">Finished</h2>
+      {finishedByYear.map((group) => (
+        <section class="finished-year">
+          <h3 class="journal-year">{group.label}</h3>
+          <ul class="finished-list">
+            {group.books.map((book) => (
+              <li>
+                {book.cover && <img class="book-cover" src={book.cover} alt="" width="36" loading="lazy" />}
+                <span class="finished-title">
+                  {book.title} <span class="book-author">by {book.author}</span>
+                </span>
+                {book.finished && (
+                  <span class="journal-date">{formatDate(book.finished, { month: 'short', day: 'numeric' })}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </section>
+  )
+}
+
+<section class="reading-section" aria-labelledby="favorites-heading">
+  <h2 id="favorites-heading" class="reading-label">Favorites</h2>
+  <p class="lede favorites-lede">Books that helped me learn, grow, and become a better person.</p>
+  <BooksContent />
+</section>
+
+<script is:inline>
+  for (const scroller of document.querySelectorAll('[data-heatmap]')) {
+    scroller.scrollLeft = scroller.scrollWidth;
+  }
+</script>
