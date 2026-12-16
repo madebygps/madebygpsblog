@@ -25,7 +25,7 @@ const postsByYear = posts.reduce((groups, post) => {
           <ul class="journal-entries">
             {yearPosts.map((post) => (
               <li class="journal-row">
-                <a class="journal-link" href={`/blog/${post.id}/`}>
+                <a class="journal-link" href={`/writing/${post.id}/`}>
                   <span class="journal-title">{post.data.title}</span>
                   <time class="journal-date" datetime={formatIsoDate(post.data.pubDate)}>
                     {formatIsoDate(post.data.pubDate)}
