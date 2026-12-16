@@ -53,7 +53,14 @@ const [book, ...otherBooks] = currentBooks;
         )}
         {latestPost && (
           <li>
-            <a class="now-item" href={`/blog/${latestPost.id}/`}>
+            <a class="now-item" href={`/writing/${latestPost.id}/`}>
+              {latestPost.data.featureImage ? (
+                <img class="now-image now-video" src={latestPost.data.featureImage} alt="" width="320" height="180" loading="lazy" />
+              ) : (
+                <span class="now-image now-video now-tile" aria-hidden="true">
+                  {latestPost.data.tags[0] ?? 'Writing'}
+                </span>
+              )}
               <span class="now-details">
                 <span class="now-kind">Latest post</span>
                 <span class="now-title">{latestPost.data.title}</span>

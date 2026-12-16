@@ -10,6 +10,13 @@ const {
   description = 'Developer experience at GitHub. Building, writing, reading, and sharing.',
   wide = false
 } = Astro.props;
+
+const navItems = [
+  { href: '/writing/', label: 'Writing' },
+  { href: '/reading/', label: 'Reading' }
+];
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const navState = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 ---
 
 <!doctype html>
@@ -139,7 +146,7 @@ const {
         text-decoration: none;
       }
 
-      .nav-links a[aria-current="page"] {
+      .nav-links a[aria-current] {
         color: var(--text);
         text-decoration: underline;
         text-decoration-color: var(--text);
@@ -276,6 +283,20 @@ const {
 
       .now-book {
         width: 3rem;
+      }
+
+      .now-tile {
+        align-items: center;
+        color: var(--muted);
+        display: flex;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        justify-content: center;
+        letter-spacing: 0.04em;
+        overflow: hidden;
+        padding: 0.5rem;
+        text-align: center;
+        text-transform: uppercase;
       }
 
       .now-details {
@@ -950,6 +971,11 @@ const {
         <a class="site-brand" href="/" aria-label="GPS · Home">
           GPS
         </a>
+        <div class="nav-links">
+          {navItems.map((item) => (
+            <a href={item.href} aria-current={navState(item.href)}>{item.label}</a>
+          ))}
+        </div>
       </nav>
     </header>
     <main class:list={{ wide }}>

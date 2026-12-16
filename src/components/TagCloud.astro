@@ -12,15 +12,15 @@ const { tags } = Astro.props;
   tags.length > 0 && (
     <nav class="topic-filter" aria-label="Browse by topic">
       <select aria-label="Browse by topic" data-topic-filter>
-        <option value="/blog/">All topics</option>
+        <option value="/writing/">All topics</option>
         {tags.map(([tag]) => (
-          <option value={`/blog/tags/${tagSlug(tag)}/`}>{tag}</option>
+          <option value={`/writing/tags/${tagSlug(tag)}/`}>{tag}</option>
         ))}
       </select>
       <noscript>
         <div class="tag-cloud">
           {tags.map(([tag]) => (
-            <a class="tag" href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a>
+            <a class="tag" href={`/writing/tags/${tagSlug(tag)}/`}>{tag}</a>
           ))}
         </div>
       </noscript>
