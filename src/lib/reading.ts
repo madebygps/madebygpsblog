@@ -11,6 +11,8 @@ export type Book = {
   status: 'reading' | 'finished';
   started: string | null;
   finished: string | null;
+  // Page where tracking started, for books begun partway through (such as a combined edition).
+  startPage?: number;
 };
 
 export type HeatDay = { date: string; pages: number; level: 0 | 1 | 2 | 3 | 4 } | null;
@@ -53,10 +55,11 @@ export function formatDate(date: string, options: Intl.DateTimeFormatOptions = {
 
 // Pages read on a day are the gain over the last page logged for that book.
 const pagesByDay = new Map<string, number>();
+const startPage = (id: string) => books.find((book) => book.id === id)?.startPage ?? 0;
 const lastPage = new Map<string, number>();
 const lastRead = new Map<string, string>();
 for (const entry of entries) {
-  const gain = Math.max(0, entry.page - (lastPage.get(entry.book) ?? 0));
+  const gain = Math.max(0, entry.page - (lastPage.get(entry.book) ?? startPage(entry.book)));
   pagesByDay.set(entry.date, (pagesByDay.get(entry.date) ?? 0) + gain);
   lastPage.set(entry.book, entry.page);
   lastRead.set(entry.book, entry.date);
@@ -98,7 +101,7 @@ export const currentBooks = books
     // Pace uses recent days only, so an old pause does not slow the estimate.
     const paceDays = Math.min(daysReading, PACE_DAYS);
     const paceStart = addDays(today, -paceDays);
-    const pageBefore = entries.filter((entry) => entry.book === book.id && entry.date <= paceStart).at(-1)?.page ?? 0;
+    const pageBefore = entries.filter((entry) => entry.book === book.id && entry.date <= paceStart).at(-1)?.page ?? book.startPage ?? 0;
     const pace = Math.max(0, page - pageBefore) / paceDays;
     const remaining = book.pages ? book.pages - page : 0;
     const daysLeft = remaining > 0 && daysReading >= 3 && pace > 0 ? Math.ceil(remaining / pace) : null;

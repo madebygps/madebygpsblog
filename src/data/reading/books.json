@@ -264,17 +264,6 @@
     "finished": "2026-12-11"
   },
   {
-    "id": "the-mountain-in-the-sea",
-    "title": "The Mountain in the Sea",
-    "author": "Ray Nayler",
-    "isbn": "9781399600477",
-    "pages": null,
-    "cover": "https://covers.openlibrary.org/b/id/14145323-L.jpg",
-    "status": "finished",
-    "started": null,
-    "finished": "2024-12-09"
-  },
-  {
     "id": "demon-copperhead",
     "title": "Demon Copperhead",
     "author": "Barbara Kingsolver",
@@ -294,7 +283,8 @@
     "cover": "https://covers.openlibrary.org/b/id/8749000-L.jpg",
     "status": "finished",
     "started": "2026-07-26",
-    "finished": "2026-08-03"
+    "finished": "2026-08-03",
+    "startPage": 416
   },
   {
     "id": "the-money-book-for-the-young-fabulous-and-broke",
@@ -770,7 +760,7 @@
     "finished": null
   },
   {
-    "id": "the-mountain-in-the-sea-2",
+    "id": "the-mountain-in-the-sea",
     "title": "The Mountain in the Sea",
     "author": "Ray Nayler",
     "isbn": "9780374605957",

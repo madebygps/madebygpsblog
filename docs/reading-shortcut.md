@@ -107,6 +107,7 @@ You can edit `src/data/reading/books.json` directly, on GitHub or locally. A boo
 
 - `status` is `reading` or `finished`. A finished book also has `"finished": "YYYY-MM-DD"`. A book you are reading has `"finished": null`.
 - If you do not know `isbn`, `pages`, `cover`, or `started`, set it to `null`. Without `pages`, the page shows no progress bar.
+- Optional: add `"startPage": 416` if you start tracking partway into a book, for example a combined edition where you already read the first book. The heat map then counts pages only after that page.
 - `id` must be unique. The log uses it.
 
 ## 8. Import from StoryGraph
