@@ -42,10 +42,10 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
         --heat-3: color-mix(in srgb, var(--text) 70%, var(--background));
         --heat-4: var(--text);
         --measure: 36rem;
-        --shell: 48rem;
+        --shell: 60rem;
         --reading: 36rem;
         --top-space: clamp(2.25rem, 6vh, 4rem);
-        --left-gutter: clamp(1.25rem, 6vw, 4.5rem);
+        --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
         --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         --serif: Georgia, "Times New Roman", Times, serif;
         --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -57,7 +57,7 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
       }
 
       html {
-        scrollbar-gutter: stable;
+        scrollbar-gutter: stable both-edges;
       }
 
       body {
@@ -101,10 +101,9 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
 
       body > header,
       body > main {
-        margin-left: var(--left-gutter);
-        margin-right: 1.25rem;
+        margin-inline: auto;
         max-width: var(--measure);
-        width: calc(100% - var(--left-gutter) - 1.25rem);
+        width: calc(100% - 2 * var(--page-gutter));
       }
 
       body > main {
@@ -243,9 +242,14 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
 
       /* Home "Now" dashboard */
       .now {
-        display: grid;
-        gap: 2.5rem;
         margin-bottom: 2.5rem;
+      }
+
+      .now-heading {
+        border-bottom: 1px solid var(--border);
+        font-size: 1.25rem;
+        margin: 0 0 1.25rem;
+        padding-bottom: 0.5rem;
       }
 
       .now-panel {
@@ -258,6 +262,10 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
         display: grid;
         gap: 2.5rem;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .now-panel + .now-grid {
+        margin-top: 2.5rem;
       }
 
       .now-link {
@@ -940,7 +948,6 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
 
       @media (max-width: 520px) {
         :root {
-          --left-gutter: 1.25rem;
           --top-space: 1.75rem;
         }
 

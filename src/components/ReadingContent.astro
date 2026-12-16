@@ -111,7 +111,7 @@ const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 
           Year
           <select name="year">
             <option value="">All years</option>
-            {finishedYears.map((year) => <option value={year}>{year}</option>)}
+            {finishedYears.map((year) => <option value={year} selected={year === '2026'}>{year}</option>)}
             {finishedBooks.some((book) => !book.year) && <option value="none">No date</option>}
           </select>
         </label>

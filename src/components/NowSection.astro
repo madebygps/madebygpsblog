@@ -15,10 +15,10 @@ const [book, ...otherBooks] = currentBooks;
 {
   (video || book || latestPost) && (
     <section class="now" aria-labelledby="now-heading">
-      <h2 id="now-heading" class="visually-hidden">Now</h2>
+      <h2 id="now-heading" class="now-heading">Lately</h2>
       {video && (
         <article class="now-panel">
-          <h3 class="reading-label">Latest video</h3>
+          <h3 class="reading-label">Video</h3>
           <a class="now-link now-video" href={video.url}>
             <img class="now-thumb" src={video.thumbnail} alt="" width="1280" height="720" loading="lazy" />
             <span class="now-details">
