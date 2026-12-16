@@ -14,7 +14,30 @@ export type Book = {
   // Page where tracking started, for books begun partway through (such as a combined edition).
   startPage?: number;
   favorite?: boolean;
+  category?: Category;
 };
+
+// Every book category. Add a new one here before you use it in books.json.
+export const CATEGORIES = [
+  'Biography',
+  'Business',
+  'Creativity',
+  'Fiction',
+  'History',
+  'Memoir',
+  'Mystery and thriller',
+  'Personal finance',
+  'Philosophy',
+  'Psychology',
+  'Sci-fi and fantasy',
+  'Science',
+  'Self-help',
+  'Society',
+  'Spirituality',
+  'Technology'
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
 
 export type HeatDay = { date: string; pages: number; level: 0 | 1 | 2 | 3 | 4 } | null;
 
@@ -28,6 +51,11 @@ export const HEAT_LEVELS = [1, 10, 25, 50] as const;
 const PACE_DAYS = 14;
 
 const books = booksData as Book[];
+for (const book of books) {
+  if (book.category && !CATEGORIES.includes(book.category)) {
+    throw new Error(`Book "${book.id}" has the category "${book.category}", which is not in CATEGORIES in src/lib/reading.ts.`);
+  }
+}
 const entries = logText
   .split(/\r?\n/)
   .slice(1)
@@ -110,17 +138,14 @@ export const currentBooks = books
   })
   .sort((a, b) => (b.lastRead ?? '').localeCompare(a.lastRead ?? ''));
 
-export const finishedByYear = (() => {
-  const groups = new Map<string, Book[]>();
-  const finished = books
-    .filter((book) => book.status === 'finished')
-    .sort((a, b) => (b.finished ?? '').localeCompare(a.finished ?? ''));
-  for (const book of finished) {
-    const key = book.finished?.slice(0, 4) ?? 'Earlier';
-    groups.set(key, [...(groups.get(key) ?? []), book]);
-  }
-  return [...groups].map(([label, list]) => ({ label, books: list }));
-})();
+export const finishedBooks = books
+  .filter((book) => book.status === 'finished')
+  .sort((a, b) => (b.finished ?? '').localeCompare(a.finished ?? ''))
+  .map((book) => ({ ...book, year: book.finished?.slice(0, 4) ?? null }));
+
+export const finishedYears = [...new Set(finishedBooks.map((book) => book.year).filter((year) => year !== null))];
+
+export const finishedCategories = CATEGORIES.filter((category) => finishedBooks.some((book) => book.category === category));
 
 // A year of weeks, Sunday to Saturday, ending with the current week.
 export const heatmap = (() => {

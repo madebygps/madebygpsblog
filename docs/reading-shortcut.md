@@ -101,14 +101,16 @@ You can edit `src/data/reading/books.json` directly, on GitHub or locally. A boo
   "cover": "https://covers.openlibrary.org/b/id/12767785-L.jpg",
   "status": "reading",
   "started": "2026-12-01",
-  "finished": null
+  "finished": null,
+  "category": "Sci-fi and fantasy"
 }
 ```
 
 - `status` is `reading` or `finished`. A finished book also has `"finished": "YYYY-MM-DD"`. A book you are reading has `"finished": null`.
 - If you do not know `isbn`, `pages`, `cover`, or `started`, set it to `null`. Without `pages`, the page shows no progress bar.
+- `category` is one value from the `CATEGORIES` list in `src/lib/reading.ts`. The finished table can filter by it. The shortcut does not set a category, so add it by hand after you start a book. To use a new category, add it to `CATEGORIES` first, or the build fails.
 - Optional: add `"startPage": 416` if you start tracking partway into a book, for example a combined edition where you already read the first book. The heat map then counts pages only after that page.
-- Optional: add `"favorite": true` to show a star and "Favorite" next to the book in the finished list.
+- Optional: add `"favorite": true` to show a star next to the book in the finished table.
 - `id` must be unique. The log uses it.
 
 ## 8. Fix missing covers

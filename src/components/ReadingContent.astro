@@ -1,5 +1,5 @@
 ---
-import { HEAT_LEVELS, currentBooks, finishedByYear, formatDate, heatmap, stats } from '../lib/reading';
+import { HEAT_LEVELS, currentBooks, finishedBooks, finishedCategories, finishedYears, formatDate, heatmap, stats } from '../lib/reading';
 
 const number = new Intl.NumberFormat('en-US');
 const plural = (count: number, word: string) => `${number.format(count)} ${word}${count === 1 ? '' : 's'}`;
@@ -103,32 +103,66 @@ const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 
 </section>
 
 {
-  finishedByYear.length > 0 && (
+  finishedBooks.length > 0 && (
     <section class="reading-section" aria-labelledby="finished-heading">
       <h2 id="finished-heading" class="reading-label">Finished</h2>
-      {finishedByYear.map((group) => (
-        <section class="finished-year">
-          <h3 class="journal-year">{group.label}</h3>
-          <ul class="finished-list">
-            {group.books.map((book) => (
-              <li>
-                {book.cover ? <img class="book-cover" src={book.cover} alt="" width="36" loading="lazy" /> : <span class="book-cover book-cover-empty" aria-hidden="true"></span>}
-                <span class="finished-title">
-                  {book.title} <span class="book-author">by {book.author}</span>
+      <form class="book-filters" data-book-filters hidden>
+        <label>
+          Year
+          <select name="year">
+            <option value="">All years</option>
+            {finishedYears.map((year) => <option value={year}>{year}</option>)}
+            {finishedBooks.some((book) => !book.year) && <option value="none">No date</option>}
+          </select>
+        </label>
+        <label>
+          Category
+          <select name="category">
+            <option value="">All categories</option>
+            {finishedCategories.map((category) => <option value={category}>{category}</option>)}
+          </select>
+        </label>
+        <label class="book-filter-check">
+          <input type="checkbox" name="favorite" />
+          Favorites only
+        </label>
+      </form>
+      <p class="book-count" data-book-count aria-live="polite">{plural(finishedBooks.length, 'book')}</p>
+      <div class="book-table-scroll">
+        <table class="book-table">
+          <thead>
+            <tr>
+              <th scope="col" class="book-table-favorite">
+                <span aria-hidden="true">★</span>
+                <span class="visually-hidden">Favorite</span>
+              </th>
+              <th scope="col">Title</th>
+              <th scope="col">Author</th>
+              <th scope="col">Category</th>
+              <th scope="col" class="book-table-date">Finished</th>
+            </tr>
+          </thead>
+          <tbody>
+            {finishedBooks.map((book) => (
+              <tr data-year={book.year ?? 'none'} data-category={book.category ?? ''} data-favorite={book.favorite ? 'true' : 'false'}>
+                <td class="book-table-favorite">
                   {book.favorite && (
-                    <span class="favorite-mark">
-                      <span aria-hidden="true">★</span> Favorite
-                    </span>
+                    <>
+                      <span aria-hidden="true">★</span>
+                      <span class="visually-hidden">Favorite</span>
+                    </>
                   )}
-                </span>
-                {book.finished && (
-                  <span class="journal-date">{formatDate(book.finished, { month: 'short', day: 'numeric' })}</span>
-                )}
-              </li>
+                </td>
+                <td class="book-table-title">{book.title}</td>
+                <td>{book.author}</td>
+                <td>{book.category}</td>
+                <td class="book-table-date">{book.finished ? formatDate(book.finished) : 'No date'}</td>
+              </tr>
             ))}
-          </ul>
-        </section>
-      ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-state" data-book-empty hidden>No books match these filters.</p>
     </section>
   )
 }
@@ -136,5 +170,32 @@ const levelNames = ['No pages', ...HEAT_LEVELS.map((min, i) => (HEAT_LEVELS[i + 
 <script is:inline>
   for (const scroller of document.querySelectorAll('[data-heatmap]')) {
     scroller.scrollLeft = scroller.scrollWidth;
+  }
+
+  const filters = document.querySelector('[data-book-filters]');
+  if (filters) {
+    const rows = [...document.querySelectorAll('.book-table tbody tr')];
+    const count = document.querySelector('[data-book-count]');
+    const empty = document.querySelector('[data-book-empty]');
+    const update = () => {
+      const year = filters.elements.year.value;
+      const category = filters.elements.category.value;
+      const favorite = filters.elements.favorite.checked;
+      let shown = 0;
+      for (const row of rows) {
+        const match =
+          (!year || row.dataset.year === year) &&
+          (!category || row.dataset.category === category) &&
+          (!favorite || row.dataset.favorite === 'true');
+        row.hidden = !match;
+        if (match) shown++;
+      }
+      count.textContent = `${shown} ${shown === 1 ? 'book' : 'books'}`;
+      empty.hidden = shown > 0;
+    };
+    filters.addEventListener('change', update);
+    filters.addEventListener('submit', (event) => event.preventDefault());
+    filters.hidden = false;
+    update();
   }
 </script>
