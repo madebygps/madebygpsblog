@@ -66,6 +66,11 @@ function normalizeIsbn(value) {
   return /^(\d{9}[\dX]|\d{13})$/.test(isbn) ? isbn : null;
 }
 
+// Drop the subtitle: "Deep Work: Rules for Focused Success" becomes "Deep Work".
+function shortTitle(title) {
+  return title.split(/\s*:\s+/)[0].trim();
+}
+
 async function loadBooks() {
   return JSON.parse(await readFile(BOOKS_FILE, 'utf8'));
 }
@@ -126,7 +131,7 @@ async function lookupIsbn(isbn) {
 
   const coverId = edition.covers?.find((id) => id > 0);
   return {
-    title: edition.title.split(/\s*:\s+/)[0].trim(),
+    title: shortTitle(edition.title),
     author: authors.join(', ') || edition.by_statement || 'Unknown author',
     pages: edition.number_of_pages ?? null,
     cover: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg` : null
@@ -259,15 +264,16 @@ async function importStoryGraph({ file }) {
     const finished = status === 'finished' ? dates[1] ?? storyGraphDate(row['Last Date Read']) ?? dates[0] ?? null : null;
 
     const isbn = normalizeIsbn(row['ISBN/UID']);
+    const title = shortTitle(row.Title);
     const duplicate = books.some(
-      (book) => (isbn && book.isbn === isbn) || (book.title === row.Title && book.finished === finished)
+      (book) => (isbn && book.isbn === isbn) || (book.title === title && book.finished === finished)
     );
     if (duplicate) continue;
 
     const found = isbn ? await lookupIsbn(isbn) : null;
     books.push({
-      id: uniqueId(books, row.Title),
-      title: row.Title,
+      id: uniqueId(books, title),
+      title,
       author: row.Authors || found?.author || 'Unknown author',
       isbn,
       pages: found?.pages ?? null,

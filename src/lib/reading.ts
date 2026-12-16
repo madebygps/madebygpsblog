@@ -21,6 +21,9 @@ const DAY_MS = 86_400_000;
 // Page counts that set each heat map shade, from light to dark.
 export const HEAT_LEVELS = [1, 10, 25, 50] as const;
 
+// Number of recent days used to estimate the days left in a book.
+const PACE_DAYS = 14;
+
 const books = booksData as Book[];
 const entries = logText
   .split(/\r?\n/)
@@ -52,11 +55,9 @@ export function formatDate(date: string, options: Intl.DateTimeFormatOptions = {
 const pagesByDay = new Map<string, number>();
 const lastPage = new Map<string, number>();
 const lastRead = new Map<string, string>();
-const pagesByBook = new Map<string, number>();
 for (const entry of entries) {
   const gain = Math.max(0, entry.page - (lastPage.get(entry.book) ?? 0));
   pagesByDay.set(entry.date, (pagesByDay.get(entry.date) ?? 0) + gain);
-  pagesByBook.set(entry.book, (pagesByBook.get(entry.book) ?? 0) + gain);
   lastPage.set(entry.book, entry.page);
   lastRead.set(entry.book, entry.date);
 }
@@ -94,7 +95,11 @@ export const currentBooks = books
     const percent = book.pages ? Math.min(100, Math.round((page / book.pages) * 100)) : null;
     const start = book.started ?? entries.find((entry) => entry.book === book.id)?.date ?? today;
     const daysReading = daysBetween(start, today) + 1;
-    const pace = (pagesByBook.get(book.id) ?? 0) / daysReading;
+    // Pace uses recent days only, so an old pause does not slow the estimate.
+    const paceDays = Math.min(daysReading, PACE_DAYS);
+    const paceStart = addDays(today, -paceDays);
+    const pageBefore = entries.filter((entry) => entry.book === book.id && entry.date <= paceStart).at(-1)?.page ?? 0;
+    const pace = Math.max(0, page - pageBefore) / paceDays;
     const remaining = book.pages ? book.pages - page : 0;
     const daysLeft = remaining > 0 && daysReading >= 3 && pace > 0 ? Math.ceil(remaining / pace) : null;
     return { ...book, page, percent, daysLeft, lastRead: lastRead.get(book.id) ?? null };
