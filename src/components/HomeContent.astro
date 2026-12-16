@@ -1,4 +1,5 @@
 ---
+import NowSection from './NowSection.astro';
 import PostList from './PostList.astro';
 import SocialLinks from './SocialLinks.astro';
 import { getListedPosts } from '../lib/posts';
@@ -18,6 +19,8 @@ const posts = await getListedPosts();
   </div>
   <SocialLinks />
 </section>
+
+<NowSection latestPost={posts[0]} />
 
 <section class="home-index" aria-labelledby="index-heading">
   <h2 id="index-heading" class="visually-hidden">All posts</h2>

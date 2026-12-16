@@ -1,0 +1,71 @@
+---
+import { formatIsoDate, type BlogPost } from '../lib/posts';
+import { currentBooks, formatDate } from '../lib/reading';
+import { getLatestVideo } from '../lib/youtube';
+
+type Props = {
+  latestPost?: BlogPost;
+};
+
+const { latestPost } = Astro.props;
+const video = await getLatestVideo();
+const [book, ...otherBooks] = currentBooks;
+---
+
+{
+  (video || book || latestPost) && (
+    <section class="now" aria-labelledby="now-heading">
+      <h2 id="now-heading" class="reading-label">Now</h2>
+      <ul class="now-list">
+        {video && (
+          <li>
+            <a class="now-item" href={video.url}>
+              <img class="now-image now-video" src={video.thumbnail} alt="" width="320" height="180" loading="lazy" />
+              <span class="now-details">
+                <span class="now-kind">Latest video</span>
+                <span class="now-title">{video.title}</span>
+                <span class="now-meta">{formatDate(video.published)}</span>
+              </span>
+            </a>
+          </li>
+        )}
+        {book && (
+          <li>
+            <a class="now-item" href="/reading/">
+              {book.cover ? (
+                <img class="now-image now-book" src={book.cover} alt="" width="48" loading="lazy" />
+              ) : (
+                <span class="now-image now-book book-cover-empty" aria-hidden="true" />
+              )}
+              <span class="now-details">
+                <span class="now-kind">Reading</span>
+                <span class="now-title">{book.title}</span>
+                <span class="now-meta">
+                  by {book.author}
+                  {book.percent !== null && ` · ${book.percent}%`}
+                </span>
+                {otherBooks.length > 0 && (
+                  <span class="now-meta">Also {otherBooks.map((other) => other.title).join(', ')}</span>
+                )}
+              </span>
+            </a>
+          </li>
+        )}
+        {latestPost && (
+          <li>
+            <a class="now-item" href={`/blog/${latestPost.id}/`}>
+              <span class="now-details">
+                <span class="now-kind">Latest post</span>
+                <span class="now-title">{latestPost.data.title}</span>
+                <span class="now-meta">{latestPost.data.description}</span>
+                <time class="now-meta" datetime={formatIsoDate(latestPost.data.pubDate)}>
+                  {formatDate(formatIsoDate(latestPost.data.pubDate))}
+                </time>
+              </span>
+            </a>
+          </li>
+        )}
+      </ul>
+    </section>
+  )
+}

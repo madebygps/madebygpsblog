@@ -233,6 +233,81 @@ const {
         text-decoration: underline;
       }
 
+      /* Home "Now" section */
+      .now {
+        margin-bottom: 2.5rem;
+      }
+
+      .now-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .now-list li {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .now-item {
+        align-items: flex-start;
+        color: var(--text);
+        display: flex;
+        gap: 1rem;
+        padding: 0.85rem 0;
+        text-decoration: none;
+      }
+
+      .now-list li:first-child .now-item {
+        padding-top: 0;
+      }
+
+      .now-image {
+        background: var(--surface);
+        display: block;
+        flex-shrink: 0;
+        height: auto;
+      }
+
+      .now-video {
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        width: 8rem;
+      }
+
+      .now-book {
+        width: 3rem;
+      }
+
+      .now-details {
+        display: grid;
+        gap: 0.15rem;
+        min-width: 0;
+      }
+
+      .now-kind {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .now-title {
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .now-meta {
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .now-item:hover .now-title,
+      .now-item:focus-visible .now-title {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
       /* Ruled journal index */
       .journal-index {
         border-top: 1px solid var(--border);
@@ -839,6 +914,10 @@ const {
 
         .reading-stats {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .now-video {
+          width: 6rem;
         }
       }
     </style>

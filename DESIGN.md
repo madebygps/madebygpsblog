@@ -8,7 +8,7 @@ The site is a quiet personal profile: a short introduction and a few things GPS 
 
 ## World
 
-The visual language uses warm white paper, charcoal text, muted olive accents, and restrained rules. Sans-serif headings and navigation keep browsing clear. Serif post text supports close reading. There are no activity cards, engagement counts, or embedded social feeds.
+The visual language uses warm white paper, charcoal text, muted olive accents, and restrained rules. Sans-serif headings and navigation keep browsing clear. Serif post text supports close reading. There are no activity cards, engagement counts, or embedded social players.
 
 ## Type and Color
 
@@ -18,7 +18,7 @@ Use `--sans` for headings, navigation, archive titles, and metadata. Use `--seri
 
 All content is left-aligned. The shared header, standard pages, and footer use `--measure` (35rem). Posts use `--reading` (35rem). The Reading page alone uses `--shell` (48rem). All pages share the same top spacing, profile photo, GPS wordmark, and navigation dimensions. Reserve scrollbar space to prevent horizontal movement between pages. Keep the footer at the bottom of short pages. On small screens, all widths adapt to the viewport.
 
-The home page opens with a one-line bio and five small social icons. Four plain rows show Building, Writing, Reading, and Sharing. Maintain those selections in `HomeContent.astro`; this version does not fetch external feeds. Do not add a More disclosure or affiliate recommendations.
+The home page opens with a short bio and the social links. A "Now" section (`NowSection.astro`) follows, with up to three ruled rows: the latest YouTube video, the current book and the latest post. The rows are not cards, because the column is narrow. The video comes from the channel's public RSS feed for full videos only (no Shorts), fetched at build time in `src/lib/youtube.ts`. The daily deploy refreshes it. If the feed fails, the build logs a warning and skips the video row. The full post list follows. Do not add a More disclosure or affiliate recommendations.
 
 Writing shows titles beside small year labels, with a topic selector that opens the existing tag routes. Keep summaries, per-post dates, and tag chips out of the archive. About uses plain paragraphs and links to the Reading page. Posts retain their dates, descriptions, tags, and readable article links.
 
