@@ -87,6 +87,9 @@ If the last logged page is less than the total, the Action logs the last page fo
 You can also run the Action without the shortcut.
 Go to the repository > Actions > Reading update > Run workflow, and fill in the fields.
 
+You can also tell a Copilot agent session in this repository something like "Monte 32".
+The rule in `.github/copilot-instructions.md` tells the agent to find the book and run the Action for you.
+
 ## 7. Edit the data by hand
 
 You can edit `src/data/reading/books.json` directly, on GitHub or locally. A book looks like this:
