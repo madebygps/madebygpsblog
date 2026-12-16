@@ -329,7 +329,8 @@
     "cover": "https://covers.openlibrary.org/b/id/8458864-L.jpg",
     "status": "finished",
     "started": "2026-01-18",
-    "finished": "2026-01-28"
+    "finished": "2026-01-28",
+    "favorite": true
   },
   {
     "id": "stories-of-your-life-and-others",
@@ -511,7 +512,8 @@
     "cover": "https://covers.openlibrary.org/b/id/9255320-L.jpg",
     "status": "finished",
     "started": "2026-09-17",
-    "finished": "2026-10-09"
+    "finished": "2026-10-09",
+    "favorite": true
   },
   {
     "id": "coldfusion-presents",
@@ -669,7 +671,8 @@
     "cover": "https://covers.openlibrary.org/b/id/14828130-L.jpg",
     "status": "finished",
     "started": "2026-04-06",
-    "finished": "2026-04-11"
+    "finished": "2026-04-11",
+    "favorite": true
   },
   {
     "id": "originals",
@@ -811,7 +814,7 @@
     "author": "Ryan Holiday",
     "isbn": "9781788166294",
     "pages": 374,
-    "cover": null,
+    "cover": "https://images.penguinrandomhouse.com/cover/9780593191736",
     "status": "finished",
     "started": "2025-12-01",
     "finished": "2025-12-30"
@@ -858,7 +861,8 @@
     "cover": "https://covers.openlibrary.org/b/id/8376342-L.jpg",
     "status": "finished",
     "started": "2026-08-06",
-    "finished": "2026-08-20"
+    "finished": "2026-08-20",
+    "favorite": true
   },
   {
     "id": "the-rise-and-fall-of-the-dinosaurs",
@@ -869,7 +873,8 @@
     "cover": "https://covers.openlibrary.org/b/id/8797646-L.jpg",
     "status": "finished",
     "started": "2025-12-30",
-    "finished": "2026-01-31"
+    "finished": "2026-01-31",
+    "favorite": true
   },
   {
     "id": "algorithms-to-live-by",
