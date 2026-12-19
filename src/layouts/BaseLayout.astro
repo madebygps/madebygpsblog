@@ -224,15 +224,20 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
       }
 
       .social-links a {
+        align-items: center;
         color: var(--muted);
-        font-size: 0.875rem;
+        display: inline-flex;
         text-decoration: none;
+      }
+
+      .social-links svg {
+        height: 1.15rem;
+        width: 1.15rem;
       }
 
       .social-links a:hover,
       .social-links a:focus-visible {
         color: var(--text);
-        text-decoration: underline;
       }
 
       /* Home "Now" dashboard */
