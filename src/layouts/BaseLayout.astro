@@ -698,6 +698,106 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
         margin: 0;
       }
 
+      /* Reading heat map */
+      .heatmap {
+        --heat-cell: 0.6875rem;
+        --heat-gap: 0.1875rem;
+        --heat-label: 1.9rem;
+      }
+
+      .heatmap-months {
+        column-gap: var(--heat-gap);
+        display: grid;
+        grid-auto-columns: var(--heat-cell);
+        grid-auto-flow: column;
+        margin: 0 0 0.3rem calc(var(--heat-label) + var(--heat-gap));
+      }
+
+      .heatmap-months span {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        line-height: 1;
+      }
+
+      .heatmap-body {
+        display: flex;
+        gap: var(--heat-gap);
+        overflow-x: auto;
+      }
+
+      .heatmap-days {
+        display: grid;
+        flex-shrink: 0;
+        grid-template-rows: repeat(7, var(--heat-cell));
+        row-gap: var(--heat-gap);
+        width: calc(var(--heat-label) - var(--heat-gap));
+      }
+
+      .heatmap-days span {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.625rem;
+        line-height: var(--heat-cell);
+      }
+
+      .heatmap-grid {
+        column-gap: var(--heat-gap);
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, var(--heat-cell));
+        row-gap: var(--heat-gap);
+      }
+
+      .heat-cell {
+        background: color-mix(in srgb, var(--text) 8%, var(--surface));
+        border-radius: 2px;
+        display: block;
+        height: var(--heat-cell);
+        width: var(--heat-cell);
+      }
+
+      .heat-1 {
+        background: color-mix(in srgb, var(--text) 25%, var(--surface));
+      }
+
+      .heat-2 {
+        background: color-mix(in srgb, var(--text) 45%, var(--surface));
+      }
+
+      .heat-3 {
+        background: color-mix(in srgb, var(--text) 70%, var(--surface));
+      }
+
+      .heat-4 {
+        background: color-mix(in srgb, var(--text) 92%, var(--surface));
+      }
+
+      .heat-blank {
+        background: transparent;
+      }
+
+      .heatmap-foot {
+        color: var(--muted);
+        font-size: 0.875rem;
+        margin: 0.6rem 0 0;
+      }
+
+      .heatmap-legend {
+        align-items: center;
+        color: var(--muted);
+        display: flex;
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        gap: 0.25rem;
+        margin: 0.5rem 0 0;
+      }
+
+      .heatmap-legend .heat-cell {
+        height: 0.5625rem;
+        width: 0.5625rem;
+      }
+
       .book-filters {
         align-items: end;
         display: flex;
