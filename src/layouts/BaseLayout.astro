@@ -747,9 +747,11 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
       .heatmap-grid {
         column-gap: var(--heat-gap);
         display: grid;
+        flex: 1;
         grid-auto-columns: minmax(0, 1fr);
         grid-auto-flow: column;
         grid-template-rows: repeat(7, 1fr);
+        min-width: 0;
         row-gap: var(--heat-gap);
       }
 
