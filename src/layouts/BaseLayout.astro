@@ -700,17 +700,19 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
 
       /* Reading heat map */
       .heatmap {
-        --heat-cell: 0.6875rem;
         --heat-gap: 0.1875rem;
         --heat-label: 1.9rem;
+        --heat-min: calc(var(--heat-label) + 53 * 0.5rem + 52 * var(--heat-gap));
+        overflow-x: auto;
       }
 
       .heatmap-months {
         column-gap: var(--heat-gap);
         display: grid;
-        grid-auto-columns: var(--heat-cell);
+        grid-auto-columns: minmax(0, 1fr);
         grid-auto-flow: column;
-        margin: 0 0 0.3rem calc(var(--heat-label) + var(--heat-gap));
+        margin: 0 0 0.3rem var(--heat-label);
+        min-width: var(--heat-min);
       }
 
       .heatmap-months span {
@@ -723,38 +725,40 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
       .heatmap-body {
         display: flex;
         gap: var(--heat-gap);
-        overflow-x: auto;
+        min-width: var(--heat-min);
       }
 
       .heatmap-days {
         display: grid;
         flex-shrink: 0;
-        grid-template-rows: repeat(7, var(--heat-cell));
+        grid-template-rows: repeat(7, 1fr);
         row-gap: var(--heat-gap);
         width: calc(var(--heat-label) - var(--heat-gap));
       }
 
       .heatmap-days span {
+        align-items: center;
         color: var(--muted);
+        display: flex;
         font-family: var(--mono);
         font-size: 0.625rem;
-        line-height: var(--heat-cell);
       }
 
       .heatmap-grid {
         column-gap: var(--heat-gap);
         display: grid;
+        grid-auto-columns: minmax(0, 1fr);
         grid-auto-flow: column;
-        grid-template-rows: repeat(7, var(--heat-cell));
+        grid-template-rows: repeat(7, 1fr);
         row-gap: var(--heat-gap);
       }
 
       .heat-cell {
+        aspect-ratio: 1;
         background: color-mix(in srgb, var(--text) 8%, var(--surface));
         border-radius: 2px;
         display: block;
-        height: var(--heat-cell);
-        width: var(--heat-cell);
+        width: 100%;
       }
 
       .heat-1 {
