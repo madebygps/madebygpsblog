@@ -16,6 +16,9 @@ const monthSpans = heatmap?.monthLabels.map((label, index) => {
   return Math.max(1, next - index);
 }) ?? [];
 
+const ratedBooks = reading?.finishedBooks.flatMap((book) => book.rating === null ? [] : [book.rating]) ?? [];
+const averageRating = (ratings: number[]) => ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length;
+
 function formatDuration(seconds: number) {
   if (seconds > 0 && seconds < 60) return '<1 min';
   const hours = Math.floor(seconds / 3600);
@@ -138,6 +141,7 @@ function formatDuration(seconds: number) {
                 </label>
               </div>
             )}
+            <p class="book-avg" data-book-avg hidden={ratedBooks.length === 0}>avg {averageRating(ratedBooks).toFixed(1)}</p>
             <p class="book-count" data-book-count aria-live="polite">{plural(reading.finishedBooks.length, 'book')}</p>
           </div>
           <div class="book-table-scroll">
@@ -151,7 +155,7 @@ function formatDuration(seconds: number) {
               </thead>
               <tbody>
                 {reading.finishedBooks.map((book) => (
-                  <tr data-year={book.year ?? 'none'}>
+                  <tr data-year={book.year ?? 'none'} data-rating={book.rating ?? ''}>
                     <td class="book-table-title">{book.title}</td>
                     <td>{book.author}</td>
                     <td class="book-table-date">
@@ -179,14 +183,20 @@ function formatDuration(seconds: number) {
     const year = filters.querySelector('[data-book-year]');
     const rows = [...document.querySelectorAll('.book-table tbody tr')];
     const count = document.querySelector('[data-book-count]');
+    const avg = document.querySelector('[data-book-avg]');
     const empty = document.querySelector('[data-book-empty]');
     const update = () => {
       let shown = 0;
+      const ratings = [];
       for (const row of rows) {
         row.hidden = year.value !== '' && row.dataset.year !== year.value;
-        if (!row.hidden) shown++;
+        if (row.hidden) continue;
+        shown++;
+        if (row.dataset.rating) ratings.push(Number(row.dataset.rating));
       }
       count.textContent = `${shown.toLocaleString('en-US')} ${shown === 1 ? 'book' : 'books'}`;
+      avg.hidden = ratings.length === 0;
+      if (ratings.length) avg.textContent = `avg ${(ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1)}`;
       empty.hidden = shown > 0;
     };
     year.addEventListener('change', update);

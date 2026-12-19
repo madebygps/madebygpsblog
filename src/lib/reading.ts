@@ -12,6 +12,7 @@ const bookPage = z.object({
   results: z.array(z.object({
     title: z.string().nullable(),
     author: z.string().nullable(),
+    rating: z.number().nullable(),
     started_reading_at: bookDate,
     finished_reading_at: bookDate,
     product: z.object({
@@ -114,6 +115,7 @@ async function fetchReading() {
       title: book.title ?? book.product?.title ?? 'Untitled book',
       author: book.author ?? book.product?.author ?? null,
       cover: book.product?.cover_url ?? null,
+      rating: book.rating,
       started: book.started_reading_at,
       finished: book.finished_reading_at,
       year: book.finished_reading_at?.slice(0, 4) ?? null
