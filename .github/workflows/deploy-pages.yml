@@ -38,10 +38,17 @@ jobs:
       - name: Build site
         env:
           READWISE_BOOKS_PUBLIC_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.READWISE_BOOKS_PUBLIC_TOKEN || '' }}
+          READWISE_BOOKS_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.READWISE_BOOKS_TOKEN || '' }}
         run: |
-          if [[ "$GITHUB_REF" == "refs/heads/main" && -z "$READWISE_BOOKS_PUBLIC_TOKEN" ]]; then
-            echo "::error::Set the READWISE_BOOKS_PUBLIC_TOKEN Actions secret before deploying."
-            exit 1
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            if [[ -z "$READWISE_BOOKS_PUBLIC_TOKEN" ]]; then
+              echo "::error::Set the READWISE_BOOKS_PUBLIC_TOKEN Actions secret before deploying."
+              exit 1
+            fi
+            if [[ -z "$READWISE_BOOKS_TOKEN" ]]; then
+              echo "::error::Set the READWISE_BOOKS_TOKEN Actions secret before deploying."
+              exit 1
+            fi
           fi
           npm run build
 

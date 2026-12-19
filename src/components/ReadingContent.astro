@@ -1,11 +1,23 @@
 ---
-import { formatDate, getReading } from '../lib/reading';
+import { buildHeatmapGrid, formatDate, getReading } from '../lib/reading';
 
 const reading = await getReading();
 const years = [...new Set(reading?.finishedBooks.flatMap((book) => book.year ? [book.year] : []))];
 const currentYear = reading?.stats.year.toString();
 const number = new Intl.NumberFormat('en-US');
 const plural = (count: number, word: string) => `${number.format(count)} ${word}${count === 1 ? '' : 's'}`;
+const heatmap = reading?.dailySessions && currentYear ? buildHeatmapGrid(reading.dailySessions, Number(currentYear)) : null;
+const readingDays = reading?.dailySessions?.filter((day) => day.seconds > 0).length ?? 0;
+const heatLevel = (seconds: number) => (seconds === 0 ? 0 : seconds < 900 ? 1 : seconds < 1800 ? 2 : seconds < 3600 ? 3 : 4);
+const monthSpans = heatmap?.monthLabels.map((label, index) => {
+  if (!label) return 0;
+  let next = index + 1;
+  while (next < heatmap.monthLabels.length && heatmap.monthLabels[next] === null) next++;
+  return Math.max(1, next - index);
+}) ?? [];
+
+const ratedBooks = reading?.finishedBooks.flatMap((book) => book.rating === null ? [] : [book.rating]) ?? [];
+const averageRating = (ratings: number[]) => ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length;
 
 function formatDuration(seconds: number) {
   if (seconds > 0 && seconds < 60) return '<1 min';
@@ -49,39 +61,89 @@ function formatDuration(seconds: number) {
 
     <section class="reading-section" aria-labelledby="activity-heading">
       <h2 id="activity-heading" class="reading-label">Reading in {currentYear}</h2>
-      <dl class="reading-stats">
-        <div>
-          <dt>Books finished</dt>
-          <dd>{number.format(reading.stats.books_finished)}</dd>
-        </div>
-        <div>
-          <dt>Sessions</dt>
-          <dd>{number.format(reading.stats.session_count)}</dd>
-        </div>
-        <div>
-          <dt>Reading time</dt>
-          <dd>{formatDuration(reading.stats.total_time_seconds)}</dd>
-        </div>
-      </dl>
+      {heatmap ? (
+        <>
+          <div class="heatmap">
+            <div class="heatmap-months" aria-hidden="true">
+              {heatmap.monthLabels.map((label, index) =>
+                label ? <span style={`grid-column: span ${monthSpans[index]}`}>{label}</span> : null
+              )}
+            </div>
+            <div class="heatmap-body">
+              <div class="heatmap-days" aria-hidden="true">
+                {['Mon', '', 'Wed', '', 'Fri', '', ''].map((day) => <span>{day}</span>)}
+              </div>
+              <div class="heatmap-grid" aria-hidden="true">
+                {heatmap.weeks.map((week) =>
+                  week.map((cell) =>
+                    cell.date ? (
+                      <span
+                        class={`heat-cell heat-${heatLevel(cell.seconds)}`}
+                        title={
+                          cell.seconds > 0
+                            ? `${formatDate(cell.date, { month: 'short', day: 'numeric' })}: ${formatDuration(cell.seconds)} in ${plural(cell.sessions, 'session')}`
+                            : `${formatDate(cell.date, { month: 'short', day: 'numeric' })}: no reading`
+                        }
+                      />
+                    ) : (
+                      <span class="heat-cell heat-blank" />
+                    )
+                  )
+                )}
+              </div>
+            </div>
+            <p class="heatmap-foot">
+              {formatDuration(reading.stats.total_time_seconds)} across {plural(readingDays, 'day')}.
+            </p>
+          </div>
+          <p class="heatmap-legend" aria-hidden="true">
+            Less
+            <span class="heat-cell heat-0" />
+            <span class="heat-cell heat-1" />
+            <span class="heat-cell heat-2" />
+            <span class="heat-cell heat-3" />
+            <span class="heat-cell heat-4" />
+            More
+          </p>
+        </>
+      ) : (
+        <dl class="reading-stats">
+          <div>
+            <dt>Books finished</dt>
+            <dd>{number.format(reading.stats.books_finished)}</dd>
+          </div>
+          <div>
+            <dt>Sessions</dt>
+            <dd>{number.format(reading.stats.session_count)}</dd>
+          </div>
+          <div>
+            <dt>Reading time</dt>
+            <dd>{formatDuration(reading.stats.total_time_seconds)}</dd>
+          </div>
+        </dl>
+      )}
     </section>
 
     <section class="reading-section" aria-labelledby="finished-heading">
       <h2 id="finished-heading" class="reading-label">Finished</h2>
       {reading.finishedBooks.length ? (
         <>
-          {years.length > 0 && (
-            <div class="book-filters" data-book-filters hidden>
-              <label>
-                Year
-                <select data-book-year>
-                  <option value="">All years</option>
-                  {years.map((year) => <option value={year} selected={year === currentYear}>{year}</option>)}
-                  {reading.finishedBooks.some((book) => !book.year) && <option value="none">No date</option>}
-                </select>
-              </label>
-            </div>
-          )}
-          <p class="book-count" data-book-count aria-live="polite">{plural(reading.finishedBooks.length, 'book')}</p>
+          <div class="book-toolbar">
+            {years.length > 0 && (
+              <div class="book-filters" data-book-filters hidden>
+                <label>
+                  Year
+                  <select data-book-year>
+                    <option value="">All years</option>
+                    {years.map((year) => <option value={year} selected={year === currentYear}>{year}</option>)}
+                    {reading.finishedBooks.some((book) => !book.year) && <option value="none">No date</option>}
+                  </select>
+                </label>
+              </div>
+            )}
+            <p class="book-avg" data-book-avg hidden={ratedBooks.length === 0}>avg {averageRating(ratedBooks).toFixed(1)}</p>
+            <p class="book-count" data-book-count aria-live="polite">{plural(reading.finishedBooks.length, 'book')}</p>
+          </div>
           <div class="book-table-scroll">
             <table class="book-table">
               <thead>
@@ -93,7 +155,7 @@ function formatDuration(seconds: number) {
               </thead>
               <tbody>
                 {reading.finishedBooks.map((book) => (
-                  <tr data-year={book.year ?? 'none'}>
+                  <tr data-year={book.year ?? 'none'} data-rating={book.rating ?? ''}>
                     <td class="book-table-title">{book.title}</td>
                     <td>{book.author}</td>
                     <td class="book-table-date">
@@ -121,14 +183,20 @@ function formatDuration(seconds: number) {
     const year = filters.querySelector('[data-book-year]');
     const rows = [...document.querySelectorAll('.book-table tbody tr')];
     const count = document.querySelector('[data-book-count]');
+    const avg = document.querySelector('[data-book-avg]');
     const empty = document.querySelector('[data-book-empty]');
     const update = () => {
       let shown = 0;
+      const ratings = [];
       for (const row of rows) {
         row.hidden = year.value !== '' && row.dataset.year !== year.value;
-        if (!row.hidden) shown++;
+        if (row.hidden) continue;
+        shown++;
+        if (row.dataset.rating) ratings.push(Number(row.dataset.rating));
       }
       count.textContent = `${shown.toLocaleString('en-US')} ${shown === 1 ? 'book' : 'books'}`;
+      avg.hidden = ratings.length === 0;
+      if (ratings.length) avg.textContent = `avg ${(ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1)}`;
       empty.hidden = shown > 0;
     };
     year.addEventListener('change', update);

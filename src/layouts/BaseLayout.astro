@@ -51,6 +51,7 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
       }
 
       html {
+        font-size: 112.5%;
         scrollbar-gutter: stable both-edges;
       }
 
@@ -223,15 +224,20 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
       }
 
       .social-links a {
+        align-items: center;
         color: var(--muted);
-        font-size: 0.875rem;
+        display: inline-flex;
         text-decoration: none;
+      }
+
+      .social-links svg {
+        height: 1.15rem;
+        width: 1.15rem;
       }
 
       .social-links a:hover,
       .social-links a:focus-visible {
         color: var(--text);
-        text-decoration: underline;
       }
 
       /* Home "Now" dashboard */
@@ -633,28 +639,25 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
       }
 
       .now-reading {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem 2rem;
         list-style: none;
         margin: 0;
         padding: 0;
       }
 
       .now-reading-book {
-        border-bottom: 1px solid var(--border);
+        align-items: flex-start;
         display: flex;
-        gap: 1.25rem;
-        padding: 0 0 1.25rem;
-      }
-
-      .now-reading-book + .now-reading-book {
-        padding-top: 1.25rem;
+        gap: 0.9rem;
       }
 
       .now-reading-book .book-cover {
-        width: 4.5rem;
+        width: 3.5rem;
       }
 
       .now-reading-details {
-        flex: 1;
         min-width: 0;
       }
 
@@ -698,12 +701,126 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
         margin: 0;
       }
 
-      .book-filters {
-        align-items: end;
+      /* Reading heat map */
+      .heatmap {
+        --heat-gap: 0.1875rem;
+        --heat-label: 1.9rem;
+        --heat-min: calc(var(--heat-label) + 53 * 0.5rem + 52 * var(--heat-gap));
+        overflow-x: auto;
+      }
+
+      .heatmap-months {
+        column-gap: var(--heat-gap);
+        display: grid;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        margin: 0 0 0.3rem var(--heat-label);
+        min-width: var(--heat-min);
+      }
+
+      .heatmap-months span {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        line-height: 1;
+      }
+
+      .heatmap-body {
+        display: flex;
+        gap: var(--heat-gap);
+        min-width: var(--heat-min);
+      }
+
+      .heatmap-days {
+        display: grid;
+        flex-shrink: 0;
+        grid-template-rows: repeat(7, 1fr);
+        row-gap: var(--heat-gap);
+        width: calc(var(--heat-label) - var(--heat-gap));
+      }
+
+      .heatmap-days span {
+        align-items: center;
+        color: var(--muted);
+        display: flex;
+        font-family: var(--mono);
+        font-size: 0.625rem;
+      }
+
+      .heatmap-grid {
+        column-gap: var(--heat-gap);
+        display: grid;
+        flex: 1;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, 1fr);
+        min-width: 0;
+        row-gap: var(--heat-gap);
+      }
+
+      .heat-cell {
+        aspect-ratio: 1;
+        background: color-mix(in srgb, var(--text) 8%, var(--surface));
+        border-radius: 2px;
+        display: block;
+        width: 100%;
+      }
+
+      .heat-1 {
+        background: color-mix(in srgb, var(--text) 25%, var(--surface));
+      }
+
+      .heat-2 {
+        background: color-mix(in srgb, var(--text) 45%, var(--surface));
+      }
+
+      .heat-3 {
+        background: color-mix(in srgb, var(--text) 70%, var(--surface));
+      }
+
+      .heat-4 {
+        background: color-mix(in srgb, var(--text) 92%, var(--surface));
+      }
+
+      .heat-blank {
+        background: transparent;
+      }
+
+      .heatmap-foot {
+        color: var(--muted);
+        font-size: 0.875rem;
+        margin: 0.6rem 0 0;
+      }
+
+      .heatmap-legend {
+        align-items: center;
+        color: var(--muted);
+        display: flex;
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        gap: 0.25rem;
+        margin: 0.5rem 0 0;
+      }
+
+      .heatmap-legend .heat-cell {
+        height: 0.5625rem;
+        width: 0.5625rem;
+      }
+
+      .book-toolbar {
+        align-items: center;
         display: flex;
         flex-wrap: wrap;
         gap: 0.75rem 1.25rem;
-        margin-bottom: 1rem;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+      }
+
+      .book-filters {
+        align-items: baseline;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
       }
 
       .book-filters[hidden] {
@@ -733,11 +850,12 @@ const navState = (href: string) => (path === href ? 'page' : path.startsWith(hre
         text-transform: none;
       }
 
+      .book-avg,
       .book-count {
         color: var(--muted);
         font-family: var(--mono);
         font-size: 0.75rem;
-        margin: 0 0 0.5rem;
+        margin: 0;
       }
 
       .book-table-scroll {
