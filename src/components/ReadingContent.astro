@@ -125,19 +125,21 @@ function formatDuration(seconds: number) {
       <h2 id="finished-heading" class="reading-label">Finished</h2>
       {reading.finishedBooks.length ? (
         <>
-          {years.length > 0 && (
-            <div class="book-filters" data-book-filters hidden>
-              <label>
-                Year
-                <select data-book-year>
-                  <option value="">All years</option>
-                  {years.map((year) => <option value={year} selected={year === currentYear}>{year}</option>)}
-                  {reading.finishedBooks.some((book) => !book.year) && <option value="none">No date</option>}
-                </select>
-              </label>
-            </div>
-          )}
-          <p class="book-count" data-book-count aria-live="polite">{plural(reading.finishedBooks.length, 'book')}</p>
+          <div class="book-toolbar">
+            {years.length > 0 && (
+              <div class="book-filters" data-book-filters hidden>
+                <label>
+                  Year
+                  <select data-book-year>
+                    <option value="">All years</option>
+                    {years.map((year) => <option value={year} selected={year === currentYear}>{year}</option>)}
+                    {reading.finishedBooks.some((book) => !book.year) && <option value="none">No date</option>}
+                  </select>
+                </label>
+              </div>
+            )}
+            <p class="book-count" data-book-count aria-live="polite">{plural(reading.finishedBooks.length, 'book')}</p>
+          </div>
           <div class="book-table-scroll">
             <table class="book-table">
               <thead>
