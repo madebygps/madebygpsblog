@@ -36,10 +36,11 @@ const links: Link[] = [
 
 <nav class="social-links" aria-label="Social links">
   {links.map((link) => (
-    <a href={link.href} target="_blank" rel="me noopener noreferrer" aria-label={link.label}>
+    <a href={link.href} target="_blank" rel="me noopener noreferrer">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
         <path d={link.path} />
       </svg>
+      <span>{link.label}</span>
     </a>
   ))}
 </nav>
