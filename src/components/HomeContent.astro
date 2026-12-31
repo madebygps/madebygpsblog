@@ -7,12 +7,27 @@ const posts = await getListedPosts();
 ---
 
 <section class="home-profile" aria-labelledby="profile-title">
-  <h1 id="profile-title" class="visually-hidden">Hi, I’m GPS</h1>
-  <p class="profile-bio">
-    I work on Developer Experience at GitHub and build{' '}
-    <a href="https://learntocloud.guide">learntocloud.guide</a>.
-  </p>
-  <SocialLinks />
+  <div class="home-profile-row">
+    <div>
+      <h1 id="profile-title" class="profile-name">Hi, I’m GPS</h1>
+      <div class="profile-bio">
+        <p>
+          Well, legally I’m Gwyneth Peña-Siguenza, but only my mother calls me that. I work on the
+          Developer Experience team at GitHub.
+        </p>
+        <p>
+          Whether I’m replying on X, sharing feedback with teams, speaking at conferences, leading
+          workshops, building demos, or making memes, I do whatever is needed to help improve the
+          developer experience across GitHub.com services.
+        </p>
+        <p>
+          I’m also building the most popular cloud engineering courseware at
+          <a href="https://learntocloud.guide">learntocloud.guide</a>.
+        </p>
+      </div>
+    </div>
+    <SocialLinks />
+  </div>
 </section>
 
 <NowSection latestPost={posts[0]} />

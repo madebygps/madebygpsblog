@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostArticle from '../../components/PostArticle.astro';
+import { getListedPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -14,10 +15,33 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+// Listed posts are newest first, so the previous entry is the newer post.
+const listed = await getListedPosts();
+const index = listed.findIndex((entry) => entry.id === post.id);
+const newer = index > 0 ? listed[index - 1] : undefined;
+const older = index >= 0 ? listed[index + 1] : undefined;
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
   <PostArticle post={post}>
     <Content />
   </PostArticle>
+  <nav class="post-nav" aria-label="More writing">
+    {newer && (
+      <a class="post-nav-link" href={`/writing/${newer.id}/`}>
+        <span class="post-nav-label">Newer</span>
+        <span class="post-nav-title">{newer.data.title}</span>
+      </a>
+    )}
+    {older && (
+      <a class="post-nav-link" href={`/writing/${older.id}/`}>
+        <span class="post-nav-label">Older</span>
+        <span class="post-nav-title">{older.data.title}</span>
+      </a>
+    )}
+    <a class="post-nav-link" href="/writing/">
+      <span class="post-nav-label">All writing</span>
+    </a>
+  </nav>
 </BaseLayout>

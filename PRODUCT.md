@@ -24,15 +24,15 @@ Readers arrive on desktop or mobile browsers, scan the blog index, use tags to n
 
 ## Capabilities and Constraints
 
-The site is built with Astro and TypeScript, renders statically, supports English and Spanish routes, and uses the existing blog content schema. Blog post URLs are derived from lowercase-dashed Markdown filenames.
+The site is built with Astro and TypeScript, renders statically, publishes English only today, and uses the existing blog content schema. Blog post URLs are derived from lowercase-dashed Markdown filenames.
 
 ## Brand Commitments
 
-The author's requested direction is a quiet personal profile. Keep it warm, calm, compact, and clear. Show a one-line bio, social links, and a "Now" dashboard with the latest video, current reading, and latest post. Keep Writing and Reading in a stable shared header. The full post list lives at `/writing/`. The homepage also serves as the link-in-bio page, with `/links` redirecting home.
+The author's requested direction is a quiet personal profile. Keep it warm, calm, compact, and clear. Show who GPS is up front with a visible greeting, a short introduction, social links, and a "Now" dashboard with the latest video, current reading, and latest post. Keep Writing and Reading in a stable shared header that does not move between pages. The full post list lives at `/writing/`. The homepage also serves as the link-in-bio page, with `/links` redirecting home.
 
 ## Evidence on Hand
 
-Blog posts are stored in `src/content/blog/` and rendered through the shared layout and post-list components. The repository contains existing English and Spanish translations.
+Blog posts are stored in `src/content/blog/` and rendered through the shared layout and post-list components. Reading data comes from Readwise Books at build time (see `docs/reading.md`).
 
 ## Product Principles
 

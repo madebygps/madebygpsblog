@@ -12,8 +12,8 @@ workflow are no longer in use.
 2. Create or choose a **Books public token** for the site. Do not use a personal access token. Creating a public token makes your published shelves and totals available to anyone who has the token.
 3. Set the repository's Actions secret with `gh secret set READWISE_BOOKS_PUBLIC_TOKEN --repo madebygps/madebygpsblog`. Enter the public token at the prompt.
 
-The reading heat map needs per-day session data, and the public feed only
-publishes year totals. The heat map therefore calls
+The reading heat map covers the last 12 weeks. It needs per-day session data,
+and the public feed only publishes year totals. The heat map therefore calls
 `GET /stats/sessions-by-day` with a **personal access token**
 (https://readwise.io/access_token), stored as the `READWISE_BOOKS_TOKEN`
 Actions secret. The token is only used at build time and never reaches the

@@ -2,10 +2,25 @@ import { z } from 'astro/zod';
 
 const API = 'https://readwise.io/books/api/v1';
 const FEED = `${API}/public/1625325`;
-const readingYear = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
-  year: 'numeric'
-}).format(new Date());
+const timeZone = 'America/New_York';
+const readingYear = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric' }).format(new Date());
+const HEATMAP_WEEKS = 12;
+// First day with a Readwise reading session. The heat map shows a note while its window starts earlier.
+export const trackingSince = '2026-12-16';
+
+const addDays = (date: string, days: number) => {
+  const next = new Date(`${date}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + days);
+  return next.toISOString().slice(0, 10);
+};
+
+// The heat map covers the last 12 weeks, Monday first, ending with this week.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone }).format(new Date());
+const mondayOffset = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;
+export const readingWindow = {
+  start: addDays(today, -mondayOffset - (HEATMAP_WEEKS - 1) * 7),
+  end: today
+};
 
 const bookDate = z.iso.datetime({ offset: true }).nullable().transform((date) => date?.slice(0, 10) ?? null);
 const bookPage = z.object({
@@ -49,21 +64,19 @@ export type HeatmapCell = {
   seconds: number;
 };
 
-// Lays the year out in GitHub-style weeks, Monday first, with the days
-// outside the year as null cells.
-export function buildHeatmapGrid(days: ReadingDay[], year: number): { weeks: HeatmapCell[][]; monthLabels: Array<string | null> } {
+// Lays the window out in GitHub-style weeks. Days after the window end are
+// null cells.
+export function buildHeatmapGrid(days: ReadingDay[], window: { start: string; end: string }): { weeks: HeatmapCell[][]; monthLabels: Array<string | null> } {
   const byDate = new Map(days.map((day) => [day.date, day]));
-  const startOffset = (new Date(Date.UTC(year, 0, 1)).getUTCDay() + 6) % 7;
-  const dayCount = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86_400_000;
-  const cells: HeatmapCell[] = [];
-  for (let i = 0; i < startOffset; i++) cells.push({ date: null, sessions: 0, seconds: 0 });
-  for (let i = 0; i < dayCount; i++) {
-    const date = new Date(Date.UTC(year, 0, 1 + i)).toISOString().slice(0, 10);
-    const day = byDate.get(date);
-    cells.push({ date, sessions: day?.sessions ?? 0, seconds: day?.seconds ?? 0 });
-  }
   const weeks: HeatmapCell[][] = [];
-  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  for (let weekStart = window.start; weekStart <= window.end; weekStart = addDays(weekStart, 7)) {
+    weeks.push(Array.from({ length: 7 }, (_, index) => {
+      const date = addDays(weekStart, index);
+      if (date > window.end) return { date: null, sessions: 0, seconds: 0 };
+      const day = byDate.get(date);
+      return { date, sessions: day?.sessions ?? 0, seconds: day?.seconds ?? 0 };
+    }));
+  }
   let previousMonth = '';
   const monthLabels = weeks.map((week) => {
     const first = week.find((cell) => cell.date)?.date;
@@ -129,7 +142,7 @@ async function fetchReading() {
   const readSessionsByDay = async (): Promise<ReadingDay[] | null> => {
     if (!personalToken) return null;
     const url = new URL(`${API}/stats/sessions-by-day`);
-    url.search = new URLSearchParams({ from: `${readingYear}-01-01`, to: `${readingYear}-12-31` }).toString();
+    url.search = new URLSearchParams({ from: readingWindow.start, to: readingWindow.end }).toString();
     const { results } = sessionsByDaySchema.parse(await request(url, { Authorization: `Token ${personalToken}` }));
     return results.map((day) => ({ date: day.date, sessions: day.session_count, seconds: day.total_time_seconds }));
   };
